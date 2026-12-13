@@ -1,0 +1,15 @@
+# downloaded data (reproducible with scripts/download.py)
+data/
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# macOS
+.DS_Store
