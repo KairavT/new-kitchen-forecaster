@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from new_kitchen.metrics import cost
+from new_kitchen.metrics import bootstrap_mean, cost, days_to_reach
 
 
 def test_cost_prices_waste_and_missed_sales():
@@ -17,3 +17,18 @@ def test_the_matching_quantile_is_the_cheapest_plan(quantile):
     plans = np.quantile(demand, np.arange(0.05, 1, 0.05))
     costs = [cost(demand, plan, quantile).mean() for plan in plans]
     assert np.arange(0.05, 1, 0.05)[np.argmin(costs)] == pytest.approx(quantile)
+
+
+def test_bootstrap_interval_holds_the_mean_and_is_tight_for_equal_stores():
+    values = np.random.default_rng(1).normal(5, 1, 33)
+    low, high = bootstrap_mean(values)
+    assert low < values.mean() < high
+    assert bootstrap_mean(np.full(33, 2.0)) == (2.0, 2.0)
+
+
+def test_days_to_reach():
+    days, scores = [7, 14, 28], [0.4, 0.3, 0.2]
+    assert days_to_reach(days, scores, 0.3) == pytest.approx(14)
+    assert days_to_reach(days, scores, 0.25) == pytest.approx(14 * 2**0.5)
+    assert days_to_reach(days, scores, 0.5) == 7
+    assert days_to_reach(days, scores, 0.1) == float("inf")
