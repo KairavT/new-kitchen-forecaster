@@ -3,10 +3,12 @@
 import hashlib
 import io
 
+import numpy as np
 import pytest
 
 from new_kitchen import data
 from new_kitchen.data import make_panel
+from new_kitchen.own import last_week
 
 
 def test_download_fetches_a_missing_file_once(tmp_path, monkeypatch):
@@ -28,3 +30,9 @@ def test_store_facts_must_agree_between_products(frame):
     frame.loc[frame["product"] == 109, "rain"] += 1
     with pytest.raises(ValueError, match="rain differs"):
         make_panel(frame)
+
+
+def test_last_week_on_a_day_never_seen_open_uses_the_average():
+    history, is_open = np.array([10.0, 20, 30, 40, 50, 60, 0]), np.array([True] * 6 + [False])
+    out = last_week(history, is_open, [0.5])
+    assert out[6, 0] == 35
