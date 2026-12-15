@@ -8,7 +8,7 @@ import pytest
 
 from new_kitchen import data
 from new_kitchen.data import make_panel
-from new_kitchen.own import last_week
+from new_kitchen.own import design, last_week, ridge
 
 
 def test_download_fetches_a_missing_file_once(tmp_path, monkeypatch):
@@ -30,6 +30,13 @@ def test_store_facts_must_agree_between_products(frame):
     frame.loc[frame["product"] == 109, "rain"] += 1
     with pytest.raises(ValueError, match="rain differs"):
         make_panel(frame)
+
+
+def test_ridge_of_a_product_that_never_sold_is_zero(panel):
+    days = np.arange(100, 128)
+    known = design(panel, 0, 0, days)
+    out = ridge(np.zeros(28), known, known[:7], np.ones(28, bool), [0.5, 0.9])
+    assert out.shape == (7, 2) and not out.any()
 
 
 def test_last_week_on_a_day_never_seen_open_uses_the_average():

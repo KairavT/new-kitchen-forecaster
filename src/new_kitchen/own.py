@@ -7,7 +7,25 @@ the next 7 days, the amount to prepare at every quantile asked for.
 import numpy as np
 import pandas as pd
 
+from .data import Panel
+
 HORIZON = 7
+
+
+def design(panel: Panel, store: int, product: int, days: np.ndarray) -> np.ndarray:
+    """What is known in advance about each day. Weekdays are one column each."""
+    return np.column_stack(
+        [
+            np.eye(7)[panel.weekday[days]],
+            panel.holiday[store, days],
+            panel.holiday_soon[store, days],
+            panel.school_holiday[store, days],
+            panel.promo[store, product, days],
+            panel.promo_last[store, product, days],
+            panel.rain[store, days] / 10,
+            (panel.temperature[store, days] - 10) / 10,
+        ]
+    )
 
 
 def add_margin(point: np.ndarray, errors: np.ndarray, quantiles: list[float]) -> np.ndarray:
@@ -47,3 +65,29 @@ def weekday_average(history: np.ndarray, is_open: np.ndarray, quantiles: list[fl
     # each day's error against the average of the other weeks, so it is not flattered by itself
     others = np.where(count > 1, (total - weeks) / np.maximum(count - 1, 1), np.nan)
     return add_margin(point, (weeks - others).ravel(), quantiles)
+
+
+def ridge(
+    history: np.ndarray,
+    known: np.ndarray,
+    known_next: np.ndarray,
+    is_open: np.ndarray,
+    quantiles: list[float],
+    penalty: float = 1.0,
+    half_life: float = 112.0,
+) -> np.ndarray:
+    """Weighted ridge regression on the calendar, promotions and weather, recent days first."""
+    y, x = history[is_open], known[is_open]
+    age = np.arange(len(history), 0, -1)[is_open]
+    weight = 0.5 ** (age / half_life)
+    level = np.average(y, weights=weight)
+    if level == 0:
+        return np.zeros((len(known_next), len(quantiles)))
+    gram = (x * weight[:, None]).T @ x + penalty * np.eye(x.shape[1])
+    solve = np.linalg.solve(gram, (x * weight[:, None]).T)
+    coef = solve @ (y / level - 1)
+    fitted = x @ coef
+    # leave-one-out errors, without refitting
+    leverage = np.einsum("ij,ji->i", x, solve)
+    errors = (y / level - 1 - fitted) / np.maximum(1 - leverage, 0.05)
+    return level * add_margin(1 + known_next @ coef, errors, quantiles)
