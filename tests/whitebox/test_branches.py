@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from new_kitchen import data
+from new_kitchen.chain import ChainModel
 from new_kitchen.data import make_panel
 from new_kitchen.own import boosted_trees, design, last_week, ridge
 
@@ -53,3 +54,15 @@ def test_boosted_trees_follow_the_weekday(panel):
     saturday = np.flatnonzero(panel.weekday[ahead] == 5)[0]
     assert out[:, 0].argmax() == saturday
     assert out[:, 1].mean() > out[:, 0].mean()
+
+
+def test_pattern_reads_the_right_month(frame):
+    """Sales that double every July must be forecast to do so by the other stores' pattern."""
+    july = frame["date"].dt.month == 7
+    frame.loc[july, "demand"] *= 2
+    panel = make_panel(frame)
+    model = ChainModel(panel, [0, 1, 2, 3], cutoff=400)
+    month = panel.dates.month.to_numpy()
+    size = model.pattern[4, 0]
+    assert size[month == 7].mean() > 1.7 * size[month == 8].mean()
+    assert size[month == 7].mean() > 1.7 * size[month == 6].mean()
