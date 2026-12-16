@@ -8,7 +8,7 @@ import pytest
 
 from new_kitchen import data
 from new_kitchen.data import make_panel
-from new_kitchen.own import design, last_week, ridge
+from new_kitchen.own import boosted_trees, design, last_week, ridge
 
 
 def test_download_fetches_a_missing_file_once(tmp_path, monkeypatch):
@@ -43,3 +43,13 @@ def test_last_week_on_a_day_never_seen_open_uses_the_average():
     history, is_open = np.array([10.0, 20, 30, 40, 50, 60, 0]), np.array([True] * 6 + [False])
     out = last_week(history, is_open, [0.5])
     assert out[6, 0] == 35
+
+
+def test_boosted_trees_follow_the_weekday(panel):
+    days, ahead = np.arange(50, 414), np.arange(414, 421)
+    known, known_next = design(panel, 4, 0, days), design(panel, 4, 0, ahead)
+    history, is_open = panel.demand[4, 0, days], panel.is_open[4, days]
+    out = boosted_trees(history, known, known_next, is_open, [0.5, 0.9])
+    saturday = np.flatnonzero(panel.weekday[ahead] == 5)[0]
+    assert out[:, 0].argmax() == saturday
+    assert out[:, 1].mean() > out[:, 0].mean()

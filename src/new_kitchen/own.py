@@ -6,6 +6,7 @@ the next 7 days, the amount to prepare at every quantile asked for.
 
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import HistGradientBoostingRegressor
 
 from .data import Panel
 
@@ -91,3 +92,20 @@ def ridge(
     leverage = np.einsum("ij,ji->i", x, solve)
     errors = (y / level - 1 - fitted) / np.maximum(1 - leverage, 0.05)
     return level * add_margin(1 + known_next @ coef, errors, quantiles)
+
+
+def boosted_trees(
+    history: np.ndarray,
+    known: np.ndarray,
+    known_next: np.ndarray,
+    is_open: np.ndarray,
+    quantiles: list[float],
+) -> np.ndarray:
+    """Gradient boosting on the store's own days, to check that ridge is not a weak rival."""
+    out = []
+    for q in quantiles:
+        model = HistGradientBoostingRegressor(
+            loss="quantile", quantile=q, max_iter=80, max_leaf_nodes=7, min_samples_leaf=5
+        )
+        out.append(model.fit(known[is_open], history[is_open]).predict(known_next))
+    return np.maximum(np.stack(out, axis=-1), 0)
