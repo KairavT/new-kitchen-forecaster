@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from new_kitchen import data
-from new_kitchen.chain import ChainModel
+from new_kitchen.chain import ChainModel, Windows
 from new_kitchen.data import make_panel
 from new_kitchen.own import boosted_trees, design, last_week, ridge
 
@@ -66,3 +66,30 @@ def test_pattern_reads_the_right_month(frame):
     size = model.pattern[4, 0]
     assert size[month == 7].mean() > 1.7 * size[month == 8].mean()
     assert size[month == 7].mean() > 1.7 * size[month == 6].mean()
+
+
+def test_training_weights_make_stores_of_every_size_count_the_same(panel):
+    model = ChainModel(panel, [0, 1, 2, 3], cutoff=400, episodes=200)
+    w = model.training_windows()
+    keep = panel.is_open[w.store[:, None], w.origin[:, None] + np.arange(7)]
+    store = np.broadcast_to(w.store[:, None], keep.shape)[keep]
+    _, multiple, weight, days = model._training_rows()
+    normal = [(weight * multiple)[store == s].mean() for s in range(4)]
+    # weight times multiple is demand over the store's normal day, so it averages 1 everywhere
+    np.testing.assert_allclose(normal, 1, atol=0.05)
+    # and with no history a big store is far more than one typical store, so it weighs less
+    first = weight[(days == 0) & (store == 3)].mean() / weight[(days == 0) & (store == 0)].mean()
+    assert first < 0.2
+
+
+def test_recent_level_follows_a_change(panel):
+    """A store that halves its sales in the last 7 days shows it in the 7-day feature only."""
+    panel.demand = panel.demand.copy()
+    panel.demand[4, 0, 413:420] /= 2
+    model = ChainModel(panel, [0, 1, 2, 3], cutoff=400)
+    w = Windows(np.array([4]), np.array([0]), np.array([420]), np.array([364]))
+    features = model.features(w)[0, 0]
+    busy_7, busy_28, busy_364 = features[3:6]
+    assert busy_7 == pytest.approx(0.53, abs=0.06)
+    assert busy_7 < busy_28 < busy_364
+    assert busy_364 == pytest.approx(1.05, abs=0.06)

@@ -10,9 +10,11 @@ from dataclasses import dataclass, replace
 import numpy as np
 
 from .data import Panel
-from .own import HORIZON
+from .own import HORIZON, design, ridge
 
 LEVEL_DAYS = 56
+WEEKS_BACK = 8
+HISTORY_DAYS = [0, 7, 14, 28, 56, 91, 182, 364]
 
 
 def pattern_design(panel: Panel, product: int) -> np.ndarray:
@@ -64,7 +66,9 @@ class ChainModel:
     panel: Panel
     train: np.ndarray
     cutoff: int
+    episodes: int = 100
     use_weather: bool = True
+    seed: int = 0
 
     def __post_init__(self) -> None:
         self.train = np.asarray(self.train)
@@ -109,6 +113,10 @@ class ChainModel:
         is_open = panel.is_open[:, None]
         self._sales = running_total(panel.demand)
         self._normal = running_total(self.pattern * is_open)
+        scaled = panel.demand / self.pattern * is_open
+        self._scaled = running_total(scaled)
+        self._scaled_square = running_total(scaled**2)
+        self._open = running_total(panel.is_open.astype(float))
 
     def level(self, w: Windows) -> np.ndarray:
         """How big the store is: recent sales over what the pattern expected of a size-1 store.
@@ -125,3 +133,112 @@ class ChainModel:
         """Level times pattern for each of the next 7 days, shape (window, day)."""
         ahead = w.origin[:, None] + np.arange(HORIZON)
         return self.level(w)[:, None] * self.pattern[w.store[:, None], w.product[:, None], ahead]
+
+    def own_ridge(self, w: Windows) -> np.ndarray:
+        """The store-only forecast for each of the next 7 days, NaN with nothing to learn from."""
+        out = np.full((len(w), HORIZON), np.nan)
+        for i, (s, p, origin, n) in enumerate(zip(w.store, w.product, w.origin, w.days)):
+            past, ahead = np.arange(origin - n, origin), np.arange(origin, origin + HORIZON)
+            is_open = self.panel.is_open[s, past]
+            if is_open.any():
+                known = design(self.panel, s, p, past)
+                known_next = design(self.panel, s, p, ahead)
+                history = self.panel.demand[s, p, past]
+                out[i] = ridge(history, known, known_next, is_open, [0.5])[:, 0]
+        return out
+
+    def features(self, w: Windows) -> np.ndarray:
+        """Shape (window, day, feature). Reads nothing from day `origin` on but the calendar,
+        promotions and weather, and nothing before the store's `days` of history."""
+        panel = self.panel
+        s, p = w.store, w.product
+        level, begin = self.level(w), w.origin - w.days
+        size = len(w)
+
+        def busy(days: int) -> np.ndarray:
+            """Level over the last few days relative to the main level."""
+            start = np.maximum(w.origin - days, begin)
+            normal = window_sum(self._normal, start, w.origin, s, p)
+            sales = window_sum(self._sales, start, w.origin, s, p)
+            return np.where(normal > 0, sales / np.where(normal > 0, normal, 1), np.nan) / level
+
+        start = np.maximum(w.origin - LEVEL_DAYS, begin)
+        n_open = window_sum(self._open, start, w.origin, s)
+        safe = np.maximum(n_open, 1)
+        mean = window_sum(self._scaled, start, w.origin, s, p) / safe
+        square = window_sum(self._scaled_square, start, w.origin, s, p) / safe
+        spread = np.where(n_open > 1, np.sqrt(np.maximum(square - mean**2, 0)) / level, np.nan)
+        per_window = [
+            w.days.astype(float),
+            n_open,
+            np.log(level / self.typical_level[p]),
+            busy(7),
+            busy(28),
+            busy(364),
+            spread,
+            p.astype(float),
+        ]
+
+        columns = [np.broadcast_to(c[:, None], (size, HORIZON)) for c in per_window]
+        ahead = w.origin[:, None] + np.arange(HORIZON)
+        s2, p2 = s[:, None], p[:, None]
+        # the same weekday in recent weeks, compared with what the pattern expected of it
+        sold, normal, seen = np.zeros((3, size, HORIZON))
+        latest = np.full((size, HORIZON), np.nan)
+        for week in range(WEEKS_BACK, 0, -1):
+            day = ahead - 7 * week
+            usable = (day >= begin[:, None]) & (day >= 0)
+            day = np.maximum(day, 0)
+            usable &= panel.is_open[s2, day]
+            sold += np.where(usable, panel.demand[s2, p2, day], 0)
+            normal += np.where(usable, self.pattern[s2, p2, day], 0)
+            seen += usable
+            ratio = panel.demand[s2, p2, day] / self.pattern[s2, p2, day] / level[:, None]
+            latest = np.where(usable, ratio, latest)
+        same_day = np.where(seen > 0, sold / np.where(seen > 0, normal, 1), np.nan)
+        columns += [same_day / level[:, None], seen, latest]
+        columns.append(self.own_ridge(w) / level[:, None])
+        month = panel.dates.month.to_numpy()[ahead]
+        columns += [
+            self.pattern[s2, p2, ahead],
+            panel.weekday[ahead],
+            np.sin(2 * np.pi * month / 12),
+            np.cos(2 * np.pi * month / 12),
+            panel.holiday[s2, ahead],
+            panel.holiday_soon[s2, ahead],
+            panel.school_holiday[s2, ahead],
+            panel.promo[s2, p2, ahead],
+            panel.promo_last[s2, p2, ahead],
+            panel.rain[s2, ahead],
+            panel.temperature[s2, ahead],
+            np.broadcast_to(np.arange(HORIZON), (size, HORIZON)),
+        ]
+        return np.stack(columns, axis=-1).astype(float)
+
+    def training_windows(self) -> Windows:
+        """Pretend openings: random stores, products, dates and lengths of history."""
+        rng = np.random.default_rng(self.seed)
+        n_product = len(self.panel.products)
+        size = len(self.train) * n_product * self.episodes
+        store = np.repeat(self.train, n_product * self.episodes)
+        product = np.tile(np.repeat(np.arange(n_product), self.episodes), len(self.train))
+        days = rng.choice(HISTORY_DAYS, size)
+        origin = rng.integers(days, self.cutoff - HORIZON + 1)
+        return Windows(store, product, origin, days)
+
+    def _training_rows(self):
+        """Features, demand as a multiple of the pattern forecast, and weights.
+
+        The weight turns an error in that multiple into items as a share of the store's normal
+        day, which is what the scores measure, so small and large stores count the same.
+        """
+        w = self.training_windows()
+        ahead = w.origin[:, None] + np.arange(HORIZON)
+        base = self.pattern_forecast(w)
+        demand = self.panel.demand[w.store[:, None], w.product[:, None], ahead]
+        opened = self.panel.is_open[:, : self.cutoff]
+        normal = self.panel.demand[:, :, : self.cutoff].sum(2) / opened.sum(1).clip(1)[:, None]
+        weight = base / normal[w.store, w.product][:, None]
+        keep = self.panel.is_open[w.store[:, None], ahead]
+        days = np.broadcast_to(w.days[:, None], keep.shape)
+        return self.features(w)[keep], (demand / base)[keep], weight[keep], days[keep]
