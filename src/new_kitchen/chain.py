@@ -1,13 +1,18 @@
 """Forecasts for a new store that borrow from the stores already open.
 
-Stores differ in size far more than in shape. The pattern is how busy each day is relative to a
-store's normal level, learned from the other stores. Multiply by the new store's own level and it
-is a forecast.
+Two models share one idea, that stores differ in size far more than in shape:
+
+- The pattern: how busy each day is relative to a store's normal level, learned from the other
+  stores. Multiply by the new store's own level and it is a forecast.
+- The adaptive model: gradient boosting trained on thousands of pretend openings in the other
+  stores. It starts from the pattern, is also shown what the store-only ridge regression says,
+  and learns how far to trust the new store's own days given how many of them there are.
 """
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 import numpy as np
+from sklearn.ensemble import HistGradientBoostingRegressor
 
 from .data import Panel
 from .own import HORIZON, design, ridge
@@ -66,7 +71,11 @@ class ChainModel:
     panel: Panel
     train: np.ndarray
     cutoff: int
+    quantiles: list[float] = field(default_factory=lambda: [0.5, 0.75, 0.9])
     episodes: int = 100
+    iterations: int = 200
+    learning_rate: float = 0.06
+    leaves: int = 7
     use_weather: bool = True
     seed: int = 0
 
@@ -242,3 +251,47 @@ class ChainModel:
         keep = self.panel.is_open[w.store[:, None], ahead]
         days = np.broadcast_to(w.days[:, None], keep.shape)
         return self.features(w)[keep], (demand / base)[keep], weight[keep], days[keep]
+
+    def fit(self) -> "ChainModel":
+        x, y, weight, days = self._training_rows()
+        self.margins = np.ones((len(HISTORY_DAYS), len(self.quantiles)))
+        for i, n in enumerate(HISTORY_DAYS):
+            rows = days == n
+            if not rows.any():  # too few openings to have drawn this length, so use them all
+                rows[:] = True
+            for k, q in enumerate(self.quantiles):
+                self.margins[i, k] = weighted_quantile(y[rows], weight[rows], q)
+        self.models = [
+            HistGradientBoostingRegressor(
+                loss="quantile",
+                quantile=q,
+                max_iter=self.iterations,
+                learning_rate=self.learning_rate,
+                max_leaf_nodes=self.leaves,
+                min_samples_leaf=100,
+                l2_regularization=1.0,
+                early_stopping=False,
+                random_state=self.seed,
+            ).fit(x, y, sample_weight=weight)
+            for q in self.quantiles
+        ]
+        return self
+
+    def predict_pattern(self, w: Windows) -> np.ndarray:
+        """Pattern forecast with a safety margin per history length. (window, day, quantile)"""
+        margin = self.margins[np.searchsorted(HISTORY_DAYS, w.days)]
+        return self.pattern_forecast(w)[:, :, None] * margin[:, None, :]
+
+    def predict_adaptive(self, w: Windows) -> np.ndarray:
+        x = self.features(w)
+        flat = x.reshape(-1, x.shape[-1])
+        multiple = np.stack([m.predict(flat) for m in self.models], axis=-1)
+        # the quantiles are fitted separately, so put them in order where they cross
+        multiple = np.maximum.accumulate(np.maximum(multiple, 0), axis=-1)
+        return self.pattern_forecast(w)[:, :, None] * multiple.reshape(*x.shape[:2], -1)
+
+
+def weighted_quantile(values: np.ndarray, weights: np.ndarray, quantile: float) -> float:
+    order = np.argsort(values)
+    reached = np.cumsum(weights[order]) >= quantile * weights.sum()
+    return float(values[order][np.argmax(reached)])
