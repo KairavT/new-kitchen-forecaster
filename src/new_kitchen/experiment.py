@@ -1,9 +1,13 @@
 """Pretend each store has just opened and score every method at every length of history."""
 
+import os
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
+
 import numpy as np
 import pandas as pd
 
-from .chain import Windows
+from .chain import HISTORY_DAYS, ChainModel, Windows
 from .data import Panel
 from .metrics import cost
 from .own import HORIZON, design, last_week, ridge, weekday_average
@@ -90,6 +94,54 @@ def score(
                 )
             )
     return pd.concat(rows, ignore_index=True)
+
+
+def run_store(
+    store: int,
+    panel: Panel,
+    name: str,
+    own_methods: dict,
+    days: list[int],
+    with_chain: bool = True,
+    quantiles: list[float] = QUANTILES,
+    donors: int | None = None,
+    **options,
+) -> pd.DataFrame:
+    """Train on every other established store, or `donors` random ones, and treat this one as new."""
+    cutoff, origins = period(panel, name)
+    others = np.setdiff1d(established(panel), [store])
+    if donors is not None:
+        others = np.random.default_rng(store).choice(others, donors, replace=False)
+    w = make_windows(panel, store, origins, days)
+    forecasts = own_forecasts(panel, w, own_methods, quantiles)
+    if with_chain:
+        model = ChainModel(panel, others, cutoff, quantiles=quantiles, **options).fit()
+        forecasts["pattern"] = model.predict_pattern(w)
+        forecasts["adaptive"] = model.predict_adaptive(w)
+    table = score(panel, w, forecasts, quantiles)
+    keys = ["method", "store", "product", "days", "quantile"]
+    return table.groupby(keys, as_index=False)[["cost", "covered", "open_days", "demand"]].sum(
+        min_count=1
+    )
+
+
+def run(
+    panel: Panel,
+    name: str,
+    stores: np.ndarray | None = None,
+    own_methods: dict | None = None,
+    days: list[int] = HISTORY_DAYS,
+    workers: int = 4,
+    **options,
+) -> pd.DataFrame:
+    """Score every store as the new one, a few stores at a time."""
+    stores = established(panel) if stores is None else stores
+    methods = OWN_METHODS if own_methods is None else own_methods
+    job = partial(run_store, panel=panel, name=name, own_methods=methods, days=days, **options)
+    # one thread per worker process, otherwise every worker claims every core
+    os.environ["OMP_NUM_THREADS"] = "1"
+    with ProcessPoolExecutor(workers) as pool:
+        return pd.concat(pool.map(job, stores), ignore_index=True)
 
 
 def relative_cost(table: pd.DataFrame) -> pd.DataFrame:

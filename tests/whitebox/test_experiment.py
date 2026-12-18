@@ -8,6 +8,7 @@ from new_kitchen.experiment import (
     own_forecasts,
     period,
     relative_cost,
+    run_store,
     score,
 )
 
@@ -44,6 +45,19 @@ def test_score_ignores_closed_days_and_adds_up(panel):
     assert table.loc[101, "cost"] == pytest.approx(expected)
     assert table.loc[101, "open_days"] == 6
     assert relative_cost(table.reset_index())["relative"].tolist() == [1.0]
+
+
+def test_run_store_scores_every_method_on_the_same_days(panel):
+    table = run_store(
+        4, panel, "tune", OWN_METHODS, [0, 7, 28], quantiles=[0.5], episodes=20, iterations=20
+    )
+    seen = table[table["days"] > 0].groupby(["method", "days"])[["demand", "open_days"]].sum()
+    assert set(table["method"]) == {*OWN_METHODS, "pattern", "adaptive"}
+    assert seen["demand"].nunique() == 1 or np.ptp(seen["demand"]) < 1e-6
+    assert seen["open_days"].nunique() == 1
+    result = relative_cost(table).set_index(["method", "days"])["relative"]
+    assert result["adaptive", 28] < 0.2 < result["adaptive", 0]
+    assert np.isnan(result["own ridge", 0])
 
 
 def test_own_forecasts_are_empty_without_history(panel):

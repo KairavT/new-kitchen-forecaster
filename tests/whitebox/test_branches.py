@@ -4,11 +4,13 @@ import hashlib
 import io
 
 import numpy as np
+import pandas as pd
 import pytest
 
-from new_kitchen import data
+from new_kitchen import data, experiment
 from new_kitchen.chain import ChainModel, Windows
 from new_kitchen.data import make_panel
+from new_kitchen.experiment import established, run, run_store
 from new_kitchen.own import boosted_trees, design, last_week, ridge
 
 
@@ -54,6 +56,58 @@ def test_boosted_trees_follow_the_weekday(panel):
     saturday = np.flatnonzero(panel.weekday[ahead] == 5)[0]
     assert out[:, 0].argmax() == saturday
     assert out[:, 1].mean() > out[:, 0].mean()
+
+
+@pytest.fixture
+def short_period(monkeypatch):
+    monkeypatch.setitem(experiment.PERIODS, "tune", ("2017-02-01", "2017-04-01"))
+
+
+def trained_on(monkeypatch, panel, **options) -> list[int]:
+    seen = []
+    real = ChainModel
+
+    def spy(panel, train, cutoff, **kwargs):
+        seen.extend(train)
+        assert cutoff == panel.day("2017-02-01")
+        return real(panel, train, cutoff, **kwargs)
+
+    monkeypatch.setattr(experiment, "ChainModel", spy)
+    options = {"quantiles": [0.5], "episodes": 5, "iterations": 3, **options}
+    run_store(2, panel, "tune", {}, [7], **options)
+    return sorted(int(s) for s in seen)
+
+
+def test_the_new_store_never_trains_its_own_model(panel, short_period, monkeypatch):
+    assert trained_on(monkeypatch, panel) == [0, 1, 3, 4]
+
+
+def test_a_store_that_opens_later_is_not_a_teacher(frame, short_period, monkeypatch):
+    late = (frame["store"] == 2) & (frame["date"] < "2016-09-01")
+    frame.loc[late, "demand"] = 0
+    panel = make_panel(frame)
+    assert list(established(panel)) == [0, 2, 3, 4]
+    assert trained_on(monkeypatch, panel) == [0, 3, 4]
+
+
+def test_donors_limits_the_teachers_and_repeats(panel, short_period, monkeypatch):
+    first = trained_on(monkeypatch, panel, donors=2)
+    assert len(first) == 2 and 2 not in first
+    monkeypatch.undo()
+    monkeypatch.setitem(experiment.PERIODS, "tune", ("2017-02-01", "2017-04-01"))
+    assert trained_on(monkeypatch, panel, donors=2) == first
+
+
+def test_parallel_run_equals_one_store_at_a_time(panel):
+    """On the real period names, because worker processes do not see a patched one."""
+    dates = pd.date_range("2017-01-01", periods=500)
+    panel.dates = dates
+    panel.__dict__.pop("weekday", None)
+    options = {"days": [7, 28], "quantiles": [0.5], "with_chain": False}
+    together = run(panel, "tune", workers=2, **options)
+    methods = experiment.OWN_METHODS
+    alone = [run_store(s, panel, "tune", methods, **options) for s in range(5)]
+    pd.testing.assert_frame_equal(together, pd.concat(alone, ignore_index=True))
 
 
 def test_pattern_reads_the_right_month(frame):
