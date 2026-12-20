@@ -5,6 +5,8 @@ off the street has none of that, so this version learns from the bakeries with e
 each store treated as one more kitchen that sells a single item.
 """
 
+from dataclasses import fields, replace
+
 import numpy as np
 import pandas as pd
 
@@ -45,11 +47,36 @@ def one_item_kitchens(panel: Panel, stores: np.ndarray) -> Panel:
     )
 
 
+def with_jumps(kitchens: Panel, seed: int = 0) -> Panel:
+    """Copies of the kitchens whose sales jump up or down for good about every 4 months.
+
+    Established bakeries hardly ever do that, so a model that has only seen them takes a real
+    jump for a blip. New kitchens do it often.
+    """
+    rng = np.random.default_rng(seed)
+    n_kitchen, _, n_day = kitchens.demand.shape
+    jumps = rng.random((n_kitchen, n_day)) < 1 / 120
+    steps = np.where(jumps, rng.normal(0, 0.5, (n_kitchen, n_day)), 0)
+    return replace(kitchens, demand=kitchens.demand * np.exp(steps.cumsum(axis=1))[:, None])
+
+
+def stack(one: Panel, two: Panel) -> Panel:
+    """Both sets of kitchens side by side."""
+    joined = {
+        f.name: np.concatenate([getattr(one, f.name), getattr(two, f.name)])
+        for f in fields(Panel)
+        if f.name not in ("stores", "products", "dates")
+    }
+    stores = np.arange(len(one.stores) + len(two.stores))
+    return Panel(stores=stores, products=one.products, dates=one.dates, **joined)
+
+
 def fit_anywhere(
     panel: Panel, stores: np.ndarray | None = None, cutoff: int | None = None, **options
 ) -> ChainModel:
     """Learn from every established store over the whole of the data, without the weather."""
     kitchens = one_item_kitchens(panel, established(panel) if stores is None else stores)
+    kitchens = stack(kitchens, with_jumps(kitchens))
     cutoff = len(kitchens.dates) if cutoff is None else cutoff
     # rounded so that the browser, which adds up in another order, takes the same branches
     options = {"use_weather": False, "decimals": 9, "quantiles": RANGE_QUANTILES, **options}
