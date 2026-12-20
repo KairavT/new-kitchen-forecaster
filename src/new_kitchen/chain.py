@@ -9,6 +9,7 @@ Two models share one idea, that stores differ in size far more than in shape:
   and learns how far to trust the new store's own days given how many of them there are.
 """
 
+from copy import copy
 from dataclasses import dataclass, field, replace
 
 import numpy as np
@@ -77,6 +78,7 @@ class ChainModel:
     learning_rate: float = 0.06
     leaves: int = 7
     use_weather: bool = True
+    decimals: int | None = None
     seed: int = 0
 
     def __post_init__(self) -> None:
@@ -126,6 +128,13 @@ class ChainModel:
         self._scaled = running_total(scaled)
         self._scaled_square = running_total(scaled**2)
         self._open = running_total(panel.is_open.astype(float))
+
+    def moved_to(self, panel: Panel) -> "ChainModel":
+        """The same fitted model looking at other kitchens."""
+        other = copy(self)
+        other.panel = panel
+        other._apply_pattern()
+        return other
 
     def level(self, w: Windows) -> np.ndarray:
         """How big the store is: recent sales over what the pattern expected of a size-1 store.
@@ -222,7 +231,9 @@ class ChainModel:
             panel.temperature[s2, ahead],
             np.broadcast_to(np.arange(HORIZON), (size, HORIZON)),
         ]
-        return np.stack(columns, axis=-1).astype(float)
+        out = np.stack(columns, axis=-1).astype(float)
+        # sums that should be equal differ in the 16th digit, and a tree can split on that
+        return out if self.decimals is None else np.round(out, self.decimals)
 
     def training_windows(self) -> Windows:
         """Pretend openings: random stores, products, dates and lengths of history."""
