@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from new_kitchen.data import DATA_DIR, download, load_panel, make_panel
+from new_kitchen.data import DATA_DIR, download, load_panel, load_restaurant, make_panel
 
 
 def test_values_land_in_the_right_cell_whatever_the_row_order(frame):
@@ -43,3 +43,10 @@ def test_real_data_is_what_the_readme_says():
     # the dates are right: the holiday flag falls on Christmas and nothing is sold
     christmas = panel.day("2018-12-25")
     assert panel.holiday[:, christmas].all() and np.all(panel.demand[:, :, christmas] == 0)
+
+
+@pytest.mark.skipif(not (DATA_DIR / "yaz_target.csv").exists(), reason="data not downloaded")
+def test_restaurant_days_follow_each_other():
+    restaurant = load_restaurant()
+    assert restaurant.shape == (765, 7)
+    assert (np.diff(restaurant.index) == np.timedelta64(1, "D")).all()

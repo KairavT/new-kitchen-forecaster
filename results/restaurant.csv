@@ -1,0 +1,981 @@
+method,product,days,quantile,cost,covered,open_days,demand
+adaptive,calamari,7,0.1,85.1469,36,201,763.0
+adaptive,calamari,7,0.5,398.3512,98,201,763.0
+adaptive,calamari,7,0.75,701.6576,137,201,763.0
+adaptive,calamari,7,0.9,1030.9711,176,201,763.0
+adaptive,calamari,14,0.1,84.8379,34,201,763.0
+adaptive,calamari,14,0.5,407.0286,100,201,763.0
+adaptive,calamari,14,0.75,682.1519,136,201,763.0
+adaptive,calamari,14,0.9,993.338,178,201,763.0
+adaptive,calamari,28,0.1,85.8987,34,201,763.0
+adaptive,calamari,28,0.5,391.7059,100,201,763.0
+adaptive,calamari,28,0.75,641.9047,144,201,763.0
+adaptive,calamari,28,0.9,951.4628,175,201,763.0
+adaptive,calamari,56,0.1,83.4281,37,201,763.0
+adaptive,calamari,56,0.5,375.8631,100,201,763.0
+adaptive,calamari,56,0.75,626.9148,144,201,763.0
+adaptive,calamari,56,0.9,926.0752,175,201,763.0
+adaptive,calamari,91,0.1,82.8622,37,201,763.0
+adaptive,calamari,91,0.5,374.2227,100,201,763.0
+adaptive,calamari,91,0.75,625.6827,144,201,763.0
+adaptive,calamari,91,0.9,920.2407,176,201,763.0
+adaptive,calamari,182,0.1,83.0037,37,201,763.0
+adaptive,calamari,182,0.5,374.2059,99,201,763.0
+adaptive,calamari,182,0.75,624.1209,144,201,763.0
+adaptive,calamari,182,0.9,921.3054,174,201,763.0
+adaptive,calamari,364,0.1,83.1783,37,201,763.0
+adaptive,calamari,364,0.5,372.333,100,201,763.0
+adaptive,calamari,364,0.75,622.1014,144,201,763.0
+adaptive,calamari,364,0.9,917.578,174,201,763.0
+adaptive,chicken,7,0.1,380.0084,14,201,6290.0
+adaptive,chicken,7,0.5,1689.0913,77,201,6290.0
+adaptive,chicken,7,0.75,2879.9246,125,201,6290.0
+adaptive,chicken,7,0.9,4582.3589,167,201,6290.0
+adaptive,chicken,14,0.1,366.0773,13,201,6290.0
+adaptive,chicken,14,0.5,1533.5543,82,201,6290.0
+adaptive,chicken,14,0.75,2631.1009,136,201,6290.0
+adaptive,chicken,14,0.9,4346.1609,169,201,6290.0
+adaptive,chicken,28,0.1,361.1701,14,201,6290.0
+adaptive,chicken,28,0.5,1473.3934,82,201,6290.0
+adaptive,chicken,28,0.75,2552.036,138,201,6290.0
+adaptive,chicken,28,0.9,4052.5431,171,201,6290.0
+adaptive,chicken,56,0.1,351.9326,14,201,6290.0
+adaptive,chicken,56,0.5,1446.1251,78,201,6290.0
+adaptive,chicken,56,0.75,2400.54,137,201,6290.0
+adaptive,chicken,56,0.9,3817.799,173,201,6290.0
+adaptive,chicken,91,0.1,350.4588,13,201,6290.0
+adaptive,chicken,91,0.5,1452.8256,75,201,6290.0
+adaptive,chicken,91,0.75,2394.3369,137,201,6290.0
+adaptive,chicken,91,0.9,3799.0,173,201,6290.0
+adaptive,chicken,182,0.1,354.1435,13,201,6290.0
+adaptive,chicken,182,0.5,1459.7659,75,201,6290.0
+adaptive,chicken,182,0.75,2387.1432,133,201,6290.0
+adaptive,chicken,182,0.9,3798.3972,172,201,6290.0
+adaptive,chicken,364,0.1,356.0268,13,201,6290.0
+adaptive,chicken,364,0.5,1458.8077,74,201,6290.0
+adaptive,chicken,364,0.75,2396.0375,132,201,6290.0
+adaptive,chicken,364,0.9,3799.8748,172,201,6290.0
+adaptive,fish,7,0.1,84.2047,25,201,869.0
+adaptive,fish,7,0.5,410.9742,94,201,869.0
+adaptive,fish,7,0.75,708.5098,145,201,869.0
+adaptive,fish,7,0.9,1088.1218,177,201,869.0
+adaptive,fish,14,0.1,82.1926,30,201,869.0
+adaptive,fish,14,0.5,386.6345,89,201,869.0
+adaptive,fish,14,0.75,688.7562,147,201,869.0
+adaptive,fish,14,0.9,1012.3053,175,201,869.0
+adaptive,fish,28,0.1,81.8045,31,201,869.0
+adaptive,fish,28,0.5,370.7175,93,201,869.0
+adaptive,fish,28,0.75,678.5939,149,201,869.0
+adaptive,fish,28,0.9,997.96,180,201,869.0
+adaptive,fish,56,0.1,82.6475,29,201,869.0
+adaptive,fish,56,0.5,359.4581,94,201,869.0
+adaptive,fish,56,0.75,652.8424,150,201,869.0
+adaptive,fish,56,0.9,950.7785,181,201,869.0
+adaptive,fish,91,0.1,82.1936,28,201,869.0
+adaptive,fish,91,0.5,354.9709,95,201,869.0
+adaptive,fish,91,0.75,655.1188,150,201,869.0
+adaptive,fish,91,0.9,948.9538,183,201,869.0
+adaptive,fish,182,0.1,81.5332,29,201,869.0
+adaptive,fish,182,0.5,355.8896,93,201,869.0
+adaptive,fish,182,0.75,649.4728,150,201,869.0
+adaptive,fish,182,0.9,946.2281,182,201,869.0
+adaptive,fish,364,0.1,81.2488,29,201,869.0
+adaptive,fish,364,0.5,355.3546,92,201,869.0
+adaptive,fish,364,0.75,644.7678,150,201,869.0
+adaptive,fish,364,0.9,943.4329,182,201,869.0
+adaptive,koefte,7,0.1,282.2439,20,201,4333.0
+adaptive,koefte,7,0.5,1297.3896,102,201,4333.0
+adaptive,koefte,7,0.75,2132.5589,146,201,4333.0
+adaptive,koefte,7,0.9,2991.6166,176,201,4333.0
+adaptive,koefte,14,0.1,276.1918,20,201,4333.0
+adaptive,koefte,14,0.5,1236.3674,92,201,4333.0
+adaptive,koefte,14,0.75,2000.607,146,201,4333.0
+adaptive,koefte,14,0.9,2821.1602,172,201,4333.0
+adaptive,koefte,28,0.1,263.0831,15,201,4333.0
+adaptive,koefte,28,0.5,1203.8183,102,201,4333.0
+adaptive,koefte,28,0.75,1885.2858,142,201,4333.0
+adaptive,koefte,28,0.9,2645.7531,175,201,4333.0
+adaptive,koefte,56,0.1,254.151,16,201,4333.0
+adaptive,koefte,56,0.5,1169.9421,101,201,4333.0
+adaptive,koefte,56,0.75,1852.7394,143,201,4333.0
+adaptive,koefte,56,0.9,2596.15,181,201,4333.0
+adaptive,koefte,91,0.1,251.6906,15,201,4333.0
+adaptive,koefte,91,0.5,1173.0844,102,201,4333.0
+adaptive,koefte,91,0.75,1848.9839,144,201,4333.0
+adaptive,koefte,91,0.9,2593.528,181,201,4333.0
+adaptive,koefte,182,0.1,253.6584,15,201,4333.0
+adaptive,koefte,182,0.5,1169.1488,103,201,4333.0
+adaptive,koefte,182,0.75,1816.269,146,201,4333.0
+adaptive,koefte,182,0.9,2545.3212,182,201,4333.0
+adaptive,koefte,364,0.1,251.8888,15,201,4333.0
+adaptive,koefte,364,0.5,1176.5257,102,201,4333.0
+adaptive,koefte,364,0.75,1858.9532,145,201,4333.0
+adaptive,koefte,364,0.9,2559.0353,182,201,4333.0
+adaptive,lamb,7,0.1,413.0017,26,201,6555.0
+adaptive,lamb,7,0.5,1702.1737,105,201,6555.0
+adaptive,lamb,7,0.75,2912.8991,151,201,6555.0
+adaptive,lamb,7,0.9,4421.4658,178,201,6555.0
+adaptive,lamb,14,0.1,394.0276,21,201,6555.0
+adaptive,lamb,14,0.5,1621.3216,102,201,6555.0
+adaptive,lamb,14,0.75,2810.7305,150,201,6555.0
+adaptive,lamb,14,0.9,4067.146,177,201,6555.0
+adaptive,lamb,28,0.1,386.0958,21,201,6555.0
+adaptive,lamb,28,0.5,1551.5149,95,201,6555.0
+adaptive,lamb,28,0.75,2557.1737,154,201,6555.0
+adaptive,lamb,28,0.9,3793.469,180,201,6555.0
+adaptive,lamb,56,0.1,382.0796,23,201,6555.0
+adaptive,lamb,56,0.5,1504.4622,95,201,6555.0
+adaptive,lamb,56,0.75,2495.7361,152,201,6555.0
+adaptive,lamb,56,0.9,3774.5999,180,201,6555.0
+adaptive,lamb,91,0.1,371.8645,24,201,6555.0
+adaptive,lamb,91,0.5,1507.7699,95,201,6555.0
+adaptive,lamb,91,0.75,2493.9959,151,201,6555.0
+adaptive,lamb,91,0.9,3749.2482,181,201,6555.0
+adaptive,lamb,182,0.1,376.1142,22,201,6555.0
+adaptive,lamb,182,0.5,1501.1066,96,201,6555.0
+adaptive,lamb,182,0.75,2496.4572,150,201,6555.0
+adaptive,lamb,182,0.9,3773.6162,180,201,6555.0
+adaptive,lamb,364,0.1,379.008,22,201,6555.0
+adaptive,lamb,364,0.5,1491.5567,97,201,6555.0
+adaptive,lamb,364,0.75,2490.6687,151,201,6555.0
+adaptive,lamb,364,0.9,3772.7491,179,201,6555.0
+adaptive,shrimp,7,0.1,151.7397,19,201,2067.0
+adaptive,shrimp,7,0.5,723.4854,92,201,2067.0
+adaptive,shrimp,7,0.75,1258.4433,138,201,2067.0
+adaptive,shrimp,7,0.9,1928.1339,170,201,2067.0
+adaptive,shrimp,14,0.1,149.5993,16,201,2067.0
+adaptive,shrimp,14,0.5,681.079,88,201,2067.0
+adaptive,shrimp,14,0.75,1143.2269,142,201,2067.0
+adaptive,shrimp,14,0.9,1664.7991,176,201,2067.0
+adaptive,shrimp,28,0.1,147.6448,17,201,2067.0
+adaptive,shrimp,28,0.5,659.4577,93,201,2067.0
+adaptive,shrimp,28,0.75,1124.9351,141,201,2067.0
+adaptive,shrimp,28,0.9,1636.6899,174,201,2067.0
+adaptive,shrimp,56,0.1,143.7499,18,201,2067.0
+adaptive,shrimp,56,0.5,663.251,90,201,2067.0
+adaptive,shrimp,56,0.75,1122.1999,143,201,2067.0
+adaptive,shrimp,56,0.9,1629.2015,177,201,2067.0
+adaptive,shrimp,91,0.1,144.298,18,201,2067.0
+adaptive,shrimp,91,0.5,665.8234,90,201,2067.0
+adaptive,shrimp,91,0.75,1124.5304,143,201,2067.0
+adaptive,shrimp,91,0.9,1617.4669,176,201,2067.0
+adaptive,shrimp,182,0.1,143.6057,17,201,2067.0
+adaptive,shrimp,182,0.5,660.8942,91,201,2067.0
+adaptive,shrimp,182,0.75,1128.0404,143,201,2067.0
+adaptive,shrimp,182,0.9,1620.4408,177,201,2067.0
+adaptive,shrimp,364,0.1,144.3041,18,201,2067.0
+adaptive,shrimp,364,0.5,656.3868,92,201,2067.0
+adaptive,shrimp,364,0.75,1113.149,143,201,2067.0
+adaptive,shrimp,364,0.9,1618.7376,177,201,2067.0
+adaptive,steak,7,0.1,273.2814,12,201,4315.0
+adaptive,steak,7,0.5,1259.6031,86,201,4315.0
+adaptive,steak,7,0.75,2076.5307,137,201,4315.0
+adaptive,steak,7,0.9,3235.1777,174,201,4315.0
+adaptive,steak,14,0.1,252.1837,15,201,4315.0
+adaptive,steak,14,0.5,1170.0112,91,201,4315.0
+adaptive,steak,14,0.75,1960.7235,143,201,4315.0
+adaptive,steak,14,0.9,3101.4696,177,201,4315.0
+adaptive,steak,28,0.1,252.9959,16,201,4315.0
+adaptive,steak,28,0.5,1132.4829,89,201,4315.0
+adaptive,steak,28,0.75,1876.5471,144,201,4315.0
+adaptive,steak,28,0.9,2930.8379,179,201,4315.0
+adaptive,steak,56,0.1,251.2434,13,201,4315.0
+adaptive,steak,56,0.5,1095.5117,91,201,4315.0
+adaptive,steak,56,0.75,1883.2767,146,201,4315.0
+adaptive,steak,56,0.9,2859.5511,179,201,4315.0
+adaptive,steak,91,0.1,244.2405,15,201,4315.0
+adaptive,steak,91,0.5,1094.7398,93,201,4315.0
+adaptive,steak,91,0.75,1876.7786,145,201,4315.0
+adaptive,steak,91,0.9,2834.9009,179,201,4315.0
+adaptive,steak,182,0.1,245.0499,14,201,4315.0
+adaptive,steak,182,0.5,1100.9177,91,201,4315.0
+adaptive,steak,182,0.75,1902.5158,145,201,4315.0
+adaptive,steak,182,0.9,2818.3416,179,201,4315.0
+adaptive,steak,364,0.1,243.9914,15,201,4315.0
+adaptive,steak,364,0.5,1083.6692,91,201,4315.0
+adaptive,steak,364,0.75,1873.0488,146,201,4315.0
+adaptive,steak,364,0.9,2814.4206,179,201,4315.0
+last week,calamari,7,0.1,255.4222,122,201,763.0
+last week,calamari,7,0.5,457.2,122,201,763.0
+last week,calamari,7,0.75,911.2,122,201,763.0
+last week,calamari,7,0.9,2273.2,122,201,763.0
+last week,calamari,14,0.1,119.7778,46,201,763.0
+last week,calamari,14,0.5,458.0,122,201,763.0
+last week,calamari,14,0.75,859.5,146,201,763.0
+last week,calamari,14,0.9,1414.4,165,201,763.0
+last week,calamari,28,0.1,97.7111,46,201,763.0
+last week,calamari,28,0.5,458.0,122,201,763.0
+last week,calamari,28,0.75,775.0,162,201,763.0
+last week,calamari,28,0.9,1183.0,180,201,763.0
+last week,calamari,56,0.1,99.5333,37,201,763.0
+last week,calamari,56,0.5,458.0,122,201,763.0
+last week,calamari,56,0.75,769.25,162,201,763.0
+last week,calamari,56,0.9,1129.0,185,201,763.0
+last week,calamari,91,0.1,96.5556,38,201,763.0
+last week,calamari,91,0.5,458.0,122,201,763.0
+last week,calamari,91,0.75,761.25,166,201,763.0
+last week,calamari,91,0.9,1146.3,183,201,763.0
+last week,calamari,182,0.1,90.4889,36,201,763.0
+last week,calamari,182,0.5,458.0,122,201,763.0
+last week,calamari,182,0.75,750.0,167,201,763.0
+last week,calamari,182,0.9,1096.4,183,201,763.0
+last week,calamari,364,0.1,89.4444,35,201,763.0
+last week,calamari,364,0.5,458.0,122,201,763.0
+last week,calamari,364,0.75,750.0,167,201,763.0
+last week,calamari,364,0.9,1098.7,184,201,763.0
+last week,chicken,7,0.1,903.0889,92,201,6290.0
+last week,chicken,7,0.5,1886.2,92,201,6290.0
+last week,chicken,7,0.75,4098.2,92,201,6290.0
+last week,chicken,7,0.9,10734.2,92,201,6290.0
+last week,chicken,14,0.1,551.6,29,201,6290.0
+last week,chicken,14,0.5,1891.0,92,201,6290.0
+last week,chicken,14,0.75,3319.0,122,201,6290.0
+last week,chicken,14,0.9,5493.8,155,201,6290.0
+last week,chicken,28,0.1,561.3778,29,201,6290.0
+last week,chicken,28,0.5,1891.0,92,201,6290.0
+last week,chicken,28,0.75,3167.5,143,201,6290.0
+last week,chicken,28,0.9,4998.1,167,201,6290.0
+last week,chicken,56,0.1,542.9444,22,201,6290.0
+last week,chicken,56,0.5,1891.0,92,201,6290.0
+last week,chicken,56,0.75,3063.25,144,201,6290.0
+last week,chicken,56,0.9,4750.2,171,201,6290.0
+last week,chicken,91,0.1,534.4222,23,201,6290.0
+last week,chicken,91,0.5,1891.0,92,201,6290.0
+last week,chicken,91,0.75,3091.75,146,201,6290.0
+last week,chicken,91,0.9,4814.3,172,201,6290.0
+last week,chicken,182,0.1,529.2111,21,201,6290.0
+last week,chicken,182,0.5,1891.0,92,201,6290.0
+last week,chicken,182,0.75,3056.0,142,201,6290.0
+last week,chicken,182,0.9,4668.3,173,201,6290.0
+last week,chicken,364,0.1,515.6333,22,201,6290.0
+last week,chicken,364,0.5,1891.0,92,201,6290.0
+last week,chicken,364,0.75,3093.0,141,201,6290.0
+last week,chicken,364,0.9,4722.1,172,201,6290.0
+last week,fish,7,0.1,302.8,110,201,869.0
+last week,fish,7,0.5,517.2,110,201,869.0
+last week,fish,7,0.75,999.6,110,201,869.0
+last week,fish,7,0.9,2446.8,110,201,869.0
+last week,fish,14,0.1,139.8222,44,201,869.0
+last week,fish,14,0.5,518.0,110,201,869.0
+last week,fish,14,0.75,848.0,152,201,869.0
+last week,fish,14,0.9,1288.0,174,201,869.0
+last week,fish,28,0.1,131.1556,33,201,869.0
+last week,fish,28,0.5,518.0,110,201,869.0
+last week,fish,28,0.75,844.0,160,201,869.0
+last week,fish,28,0.9,1355.1,177,201,869.0
+last week,fish,56,0.1,128.8,27,201,869.0
+last week,fish,56,0.5,518.0,110,201,869.0
+last week,fish,56,0.75,822.0,159,201,869.0
+last week,fish,56,0.9,1227.6,182,201,869.0
+last week,fish,91,0.1,119.1333,29,201,869.0
+last week,fish,91,0.5,518.0,110,201,869.0
+last week,fish,91,0.75,808.75,163,201,869.0
+last week,fish,91,0.9,1214.5,184,201,869.0
+last week,fish,182,0.1,112.7556,22,201,869.0
+last week,fish,182,0.5,518.0,110,201,869.0
+last week,fish,182,0.75,803.5,164,201,869.0
+last week,fish,182,0.9,1257.7,183,201,869.0
+last week,fish,364,0.1,111.6556,23,201,869.0
+last week,fish,364,0.5,518.0,110,201,869.0
+last week,fish,364,0.75,804.0,167,201,869.0
+last week,fish,364,0.9,1250.4,190,201,869.0
+last week,koefte,7,0.1,916.6444,114,201,4333.0
+last week,koefte,7,0.5,1480.2,114,201,4333.0
+last week,koefte,7,0.75,2748.2,114,201,4333.0
+last week,koefte,7,0.9,6552.2,114,201,4333.0
+last week,koefte,14,0.1,507.9111,46,201,4333.0
+last week,koefte,14,0.5,1478.0,113,201,4333.0
+last week,koefte,14,0.75,2536.5,154,201,4333.0
+last week,koefte,14,0.9,3951.2,167,201,4333.0
+last week,koefte,28,0.1,430.2,33,201,4333.0
+last week,koefte,28,0.5,1478.0,113,201,4333.0
+last week,koefte,28,0.75,2457.5,154,201,4333.0
+last week,koefte,28,0.9,3585.9,174,201,4333.0
+last week,koefte,56,0.1,429.2889,30,201,4333.0
+last week,koefte,56,0.5,1478.0,113,201,4333.0
+last week,koefte,56,0.75,2427.5,156,201,4333.0
+last week,koefte,56,0.9,3438.4,177,201,4333.0
+last week,koefte,91,0.1,443.2,34,201,4333.0
+last week,koefte,91,0.5,1478.0,113,201,4333.0
+last week,koefte,91,0.75,2406.5,155,201,4333.0
+last week,koefte,91,0.9,3360.7,181,201,4333.0
+last week,koefte,182,0.1,428.0556,28,201,4333.0
+last week,koefte,182,0.5,1478.0,113,201,4333.0
+last week,koefte,182,0.75,2467.75,153,201,4333.0
+last week,koefte,182,0.9,3396.7,179,201,4333.0
+last week,koefte,364,0.1,431.8444,28,201,4333.0
+last week,koefte,364,0.5,1478.0,113,201,4333.0
+last week,koefte,364,0.75,2454.5,156,201,4333.0
+last week,koefte,364,0.9,3336.9,183,201,4333.0
+last week,lamb,7,0.1,1276.9111,114,201,6555.0
+last week,lamb,7,0.5,2037.8,114,201,6555.0
+last week,lamb,7,0.75,3749.8,114,201,6555.0
+last week,lamb,7,0.9,8885.8,114,201,6555.0
+last week,lamb,14,0.1,677.4444,45,201,6555.0
+last week,lamb,14,0.5,2052.0,114,201,6555.0
+last week,lamb,14,0.75,3567.5,156,201,6555.0
+last week,lamb,14,0.9,5336.4,165,201,6555.0
+last week,lamb,28,0.1,613.9778,40,201,6555.0
+last week,lamb,28,0.5,2052.0,114,201,6555.0
+last week,lamb,28,0.75,3450.75,165,201,6555.0
+last week,lamb,28,0.9,4750.4,178,201,6555.0
+last week,lamb,56,0.1,575.6222,33,201,6555.0
+last week,lamb,56,0.5,2052.0,114,201,6555.0
+last week,lamb,56,0.75,3375.0,164,201,6555.0
+last week,lamb,56,0.9,4687.2,185,201,6555.0
+last week,lamb,91,0.1,553.5444,30,201,6555.0
+last week,lamb,91,0.5,2052.0,114,201,6555.0
+last week,lamb,91,0.75,3325.25,165,201,6555.0
+last week,lamb,91,0.9,4817.5,185,201,6555.0
+last week,lamb,182,0.1,554.6333,32,201,6555.0
+last week,lamb,182,0.5,2052.0,114,201,6555.0
+last week,lamb,182,0.75,3327.25,159,201,6555.0
+last week,lamb,182,0.9,4799.6,186,201,6555.0
+last week,lamb,364,0.1,549.1111,32,201,6555.0
+last week,lamb,364,0.5,2052.0,114,201,6555.0
+last week,lamb,364,0.75,3310.5,159,201,6555.0
+last week,lamb,364,0.9,4851.1,183,201,6555.0
+last week,shrimp,7,0.1,446.3111,107,201,2067.0
+last week,shrimp,7,0.5,839.2,107,201,2067.0
+last week,shrimp,7,0.75,1723.2,107,201,2067.0
+last week,shrimp,7,0.9,4375.2,107,201,2067.0
+last week,shrimp,14,0.1,200.7333,28,201,2067.0
+last week,shrimp,14,0.5,840.0,107,201,2067.0
+last week,shrimp,14,0.75,1419.5,145,201,2067.0
+last week,shrimp,14,0.9,2189.8,162,201,2067.0
+last week,shrimp,28,0.1,196.0444,27,201,2067.0
+last week,shrimp,28,0.5,840.0,107,201,2067.0
+last week,shrimp,28,0.75,1398.5,152,201,2067.0
+last week,shrimp,28,0.9,1957.3,179,201,2067.0
+last week,shrimp,56,0.1,186.7222,28,201,2067.0
+last week,shrimp,56,0.5,840.0,107,201,2067.0
+last week,shrimp,56,0.75,1434.75,156,201,2067.0
+last week,shrimp,56,0.9,2128.7,176,201,2067.0
+last week,shrimp,91,0.1,192.3778,26,201,2067.0
+last week,shrimp,91,0.5,840.0,107,201,2067.0
+last week,shrimp,91,0.75,1425.25,160,201,2067.0
+last week,shrimp,91,0.9,2041.1,180,201,2067.0
+last week,shrimp,182,0.1,190.6222,24,201,2067.0
+last week,shrimp,182,0.5,840.0,107,201,2067.0
+last week,shrimp,182,0.75,1416.25,155,201,2067.0
+last week,shrimp,182,0.9,1964.0,183,201,2067.0
+last week,shrimp,364,0.1,193.8222,21,201,2067.0
+last week,shrimp,364,0.5,840.0,107,201,2067.0
+last week,shrimp,364,0.75,1394.5,157,201,2067.0
+last week,shrimp,364,0.9,1963.0,179,201,2067.0
+last week,steak,7,0.1,763.4,101,201,4315.0
+last week,steak,7,0.5,1467.4,101,201,4315.0
+last week,steak,7,0.75,3051.4,101,201,4315.0
+last week,steak,7,0.9,7803.4,101,201,4315.0
+last week,steak,14,0.1,439.2667,36,201,4315.0
+last week,steak,14,0.5,1460.0,101,201,4315.0
+last week,steak,14,0.75,2626.5,138,201,4315.0
+last week,steak,14,0.9,4460.4,156,201,4315.0
+last week,steak,28,0.1,376.7111,30,201,4315.0
+last week,steak,28,0.5,1460.0,101,201,4315.0
+last week,steak,28,0.75,2442.25,138,201,4315.0
+last week,steak,28,0.9,3835.6,171,201,4315.0
+last week,steak,56,0.1,362.7778,19,201,4315.0
+last week,steak,56,0.5,1460.0,101,201,4315.0
+last week,steak,56,0.75,2469.5,141,201,4315.0
+last week,steak,56,0.9,3769.7,173,201,4315.0
+last week,steak,91,0.1,367.9556,18,201,4315.0
+last week,steak,91,0.5,1460.0,101,201,4315.0
+last week,steak,91,0.75,2452.25,143,201,4315.0
+last week,steak,91,0.9,3616.5,177,201,4315.0
+last week,steak,182,0.1,375.4667,18,201,4315.0
+last week,steak,182,0.5,1460.0,101,201,4315.0
+last week,steak,182,0.75,2400.75,147,201,4315.0
+last week,steak,182,0.9,3574.5,178,201,4315.0
+last week,steak,364,0.1,380.1111,22,201,4315.0
+last week,steak,364,0.5,1460.0,101,201,4315.0
+last week,steak,364,0.75,2404.25,146,201,4315.0
+last week,steak,364,0.9,3585.3,179,201,4315.0
+own ridge,calamari,7,0.1,96.2352,41,201,763.0
+own ridge,calamari,7,0.5,415.7097,110,201,763.0
+own ridge,calamari,7,0.75,756.5233,141,201,763.0
+own ridge,calamari,7,0.9,1214.6963,170,201,763.0
+own ridge,calamari,14,0.1,93.6643,32,201,763.0
+own ridge,calamari,14,0.5,419.0446,107,201,763.0
+own ridge,calamari,14,0.75,718.1805,144,201,763.0
+own ridge,calamari,14,0.9,1121.581,165,201,763.0
+own ridge,calamari,28,0.1,95.8059,30,201,763.0
+own ridge,calamari,28,0.5,400.0313,109,201,763.0
+own ridge,calamari,28,0.75,681.6667,144,201,763.0
+own ridge,calamari,28,0.9,1022.1138,176,201,763.0
+own ridge,calamari,56,0.1,87.423,24,201,763.0
+own ridge,calamari,56,0.5,371.345,107,201,763.0
+own ridge,calamari,56,0.75,649.9439,152,201,763.0
+own ridge,calamari,56,0.9,934.4929,178,201,763.0
+own ridge,calamari,91,0.1,81.7351,24,201,763.0
+own ridge,calamari,91,0.5,364.9402,113,201,763.0
+own ridge,calamari,91,0.75,635.9276,153,201,763.0
+own ridge,calamari,91,0.9,893.2593,179,201,763.0
+own ridge,calamari,182,0.1,80.8559,23,201,763.0
+own ridge,calamari,182,0.5,359.7507,115,201,763.0
+own ridge,calamari,182,0.75,614.449,154,201,763.0
+own ridge,calamari,182,0.9,856.2458,182,201,763.0
+own ridge,calamari,364,0.1,79.0667,24,201,763.0
+own ridge,calamari,364,0.5,361.8743,118,201,763.0
+own ridge,calamari,364,0.75,622.6817,159,201,763.0
+own ridge,calamari,364,0.9,882.9555,187,201,763.0
+own ridge,chicken,7,0.1,400.1103,21,201,6290.0
+own ridge,chicken,7,0.5,1629.0173,91,201,6290.0
+own ridge,chicken,7,0.75,3161.6966,135,201,6290.0
+own ridge,chicken,7,0.9,5198.4339,163,201,6290.0
+own ridge,chicken,14,0.1,396.6279,25,201,6290.0
+own ridge,chicken,14,0.5,1518.2044,92,201,6290.0
+own ridge,chicken,14,0.75,2676.6287,140,201,6290.0
+own ridge,chicken,14,0.9,4319.2671,174,201,6290.0
+own ridge,chicken,28,0.1,370.0363,18,201,6290.0
+own ridge,chicken,28,0.5,1483.0794,93,201,6290.0
+own ridge,chicken,28,0.75,2678.0119,138,201,6290.0
+own ridge,chicken,28,0.9,4043.6994,168,201,6290.0
+own ridge,chicken,56,0.1,374.0403,17,201,6290.0
+own ridge,chicken,56,0.5,1410.3799,88,201,6290.0
+own ridge,chicken,56,0.75,2514.8909,140,201,6290.0
+own ridge,chicken,56,0.9,4013.2322,174,201,6290.0
+own ridge,chicken,91,0.1,343.207,17,201,6290.0
+own ridge,chicken,91,0.5,1394.5646,86,201,6290.0
+own ridge,chicken,91,0.75,2421.872,140,201,6290.0
+own ridge,chicken,91,0.9,3976.5574,173,201,6290.0
+own ridge,chicken,182,0.1,353.1707,15,201,6290.0
+own ridge,chicken,182,0.5,1401.8672,87,201,6290.0
+own ridge,chicken,182,0.75,2415.8994,138,201,6290.0
+own ridge,chicken,182,0.9,4044.5486,175,201,6290.0
+own ridge,chicken,364,0.1,350.2117,15,201,6290.0
+own ridge,chicken,364,0.5,1424.6201,80,201,6290.0
+own ridge,chicken,364,0.75,2433.4288,131,201,6290.0
+own ridge,chicken,364,0.9,4075.4851,174,201,6290.0
+own ridge,fish,7,0.1,104.3644,40,201,869.0
+own ridge,fish,7,0.5,427.8265,104,201,869.0
+own ridge,fish,7,0.75,746.0823,142,201,869.0
+own ridge,fish,7,0.9,1146.8492,177,201,869.0
+own ridge,fish,14,0.1,102.4357,33,201,869.0
+own ridge,fish,14,0.5,396.6583,107,201,869.0
+own ridge,fish,14,0.75,697.458,154,201,869.0
+own ridge,fish,14,0.9,1172.6973,178,201,869.0
+own ridge,fish,28,0.1,90.326,24,201,869.0
+own ridge,fish,28,0.5,381.0377,114,201,869.0
+own ridge,fish,28,0.75,670.2003,158,201,869.0
+own ridge,fish,28,0.9,1071.0428,182,201,869.0
+own ridge,fish,56,0.1,88.713,27,201,869.0
+own ridge,fish,56,0.5,363.6789,105,201,869.0
+own ridge,fish,56,0.75,625.4325,157,201,869.0
+own ridge,fish,56,0.9,968.5181,184,201,869.0
+own ridge,fish,91,0.1,84.0446,21,201,869.0
+own ridge,fish,91,0.5,355.4345,105,201,869.0
+own ridge,fish,91,0.75,625.2339,162,201,869.0
+own ridge,fish,91,0.9,1004.4192,185,201,869.0
+own ridge,fish,182,0.1,83.2186,25,201,869.0
+own ridge,fish,182,0.5,353.7735,104,201,869.0
+own ridge,fish,182,0.75,623.0883,163,201,869.0
+own ridge,fish,182,0.9,988.3253,188,201,869.0
+own ridge,fish,364,0.1,81.2361,23,201,869.0
+own ridge,fish,364,0.5,351.6457,109,201,869.0
+own ridge,fish,364,0.75,623.8656,166,201,869.0
+own ridge,fish,364,0.9,1012.5839,188,201,869.0
+own ridge,koefte,7,0.1,343.8711,29,201,4333.0
+own ridge,koefte,7,0.5,1302.9207,115,201,4333.0
+own ridge,koefte,7,0.75,2179.2393,149,201,4333.0
+own ridge,koefte,7,0.9,3326.7335,184,201,4333.0
+own ridge,koefte,14,0.1,315.5601,32,201,4333.0
+own ridge,koefte,14,0.5,1271.2981,106,201,4333.0
+own ridge,koefte,14,0.75,2149.5701,147,201,4333.0
+own ridge,koefte,14,0.9,3123.15,177,201,4333.0
+own ridge,koefte,28,0.1,284.2049,23,201,4333.0
+own ridge,koefte,28,0.5,1238.1102,103,201,4333.0
+own ridge,koefte,28,0.75,1953.61,140,201,4333.0
+own ridge,koefte,28,0.9,2834.6509,177,201,4333.0
+own ridge,koefte,56,0.1,264.3083,19,201,4333.0
+own ridge,koefte,56,0.5,1183.4998,103,201,4333.0
+own ridge,koefte,56,0.75,1881.0967,145,201,4333.0
+own ridge,koefte,56,0.9,2864.0898,178,201,4333.0
+own ridge,koefte,91,0.1,266.4225,18,201,4333.0
+own ridge,koefte,91,0.5,1187.469,103,201,4333.0
+own ridge,koefte,91,0.75,1907.1822,146,201,4333.0
+own ridge,koefte,91,0.9,2850.8779,177,201,4333.0
+own ridge,koefte,182,0.1,267.5297,23,201,4333.0
+own ridge,koefte,182,0.5,1234.9155,103,201,4333.0
+own ridge,koefte,182,0.75,2080.7461,142,201,4333.0
+own ridge,koefte,182,0.9,3171.4228,177,201,4333.0
+own ridge,koefte,364,0.1,267.2315,30,201,4333.0
+own ridge,koefte,364,0.5,1213.8514,105,201,4333.0
+own ridge,koefte,364,0.75,2030.2391,145,201,4333.0
+own ridge,koefte,364,0.9,3016.8656,181,201,4333.0
+own ridge,lamb,7,0.1,522.8183,31,201,6555.0
+own ridge,lamb,7,0.5,1773.7889,110,201,6555.0
+own ridge,lamb,7,0.75,3096.5746,151,201,6555.0
+own ridge,lamb,7,0.9,4705.6954,186,201,6555.0
+own ridge,lamb,14,0.1,424.6629,23,201,6555.0
+own ridge,lamb,14,0.5,1682.3885,112,201,6555.0
+own ridge,lamb,14,0.75,2791.3332,143,201,6555.0
+own ridge,lamb,14,0.9,4203.2402,177,201,6555.0
+own ridge,lamb,28,0.1,441.6599,30,201,6555.0
+own ridge,lamb,28,0.5,1570.7757,101,201,6555.0
+own ridge,lamb,28,0.75,2538.7018,148,201,6555.0
+own ridge,lamb,28,0.9,3787.5237,183,201,6555.0
+own ridge,lamb,56,0.1,413.4933,27,201,6555.0
+own ridge,lamb,56,0.5,1546.2891,103,201,6555.0
+own ridge,lamb,56,0.75,2547.5759,151,201,6555.0
+own ridge,lamb,56,0.9,3774.0747,180,201,6555.0
+own ridge,lamb,91,0.1,401.3224,31,201,6555.0
+own ridge,lamb,91,0.5,1559.9298,103,201,6555.0
+own ridge,lamb,91,0.75,2561.2788,151,201,6555.0
+own ridge,lamb,91,0.9,3803.8337,182,201,6555.0
+own ridge,lamb,182,0.1,397.2085,23,201,6555.0
+own ridge,lamb,182,0.5,1595.0082,100,201,6555.0
+own ridge,lamb,182,0.75,2589.7485,142,201,6555.0
+own ridge,lamb,182,0.9,3826.3624,181,201,6555.0
+own ridge,lamb,364,0.1,394.7367,14,201,6555.0
+own ridge,lamb,364,0.5,1565.3292,87,201,6555.0
+own ridge,lamb,364,0.75,2626.8065,131,201,6555.0
+own ridge,lamb,364,0.9,3834.1801,173,201,6555.0
+own ridge,shrimp,7,0.1,184.0395,29,201,2067.0
+own ridge,shrimp,7,0.5,737.9389,112,201,2067.0
+own ridge,shrimp,7,0.75,1303.784,140,201,2067.0
+own ridge,shrimp,7,0.9,2049.43,166,201,2067.0
+own ridge,shrimp,14,0.1,164.4309,22,201,2067.0
+own ridge,shrimp,14,0.5,689.2365,100,201,2067.0
+own ridge,shrimp,14,0.75,1173.974,145,201,2067.0
+own ridge,shrimp,14,0.9,1700.7779,179,201,2067.0
+own ridge,shrimp,28,0.1,154.9757,21,201,2067.0
+own ridge,shrimp,28,0.5,673.3512,107,201,2067.0
+own ridge,shrimp,28,0.75,1152.4922,147,201,2067.0
+own ridge,shrimp,28,0.9,1680.2531,175,201,2067.0
+own ridge,shrimp,56,0.1,153.9745,21,201,2067.0
+own ridge,shrimp,56,0.5,666.9357,100,201,2067.0
+own ridge,shrimp,56,0.75,1131.485,144,201,2067.0
+own ridge,shrimp,56,0.9,1721.3739,179,201,2067.0
+own ridge,shrimp,91,0.1,158.5806,26,201,2067.0
+own ridge,shrimp,91,0.5,657.7696,104,201,2067.0
+own ridge,shrimp,91,0.75,1135.3216,144,201,2067.0
+own ridge,shrimp,91,0.9,1654.7012,183,201,2067.0
+own ridge,shrimp,182,0.1,160.5076,23,201,2067.0
+own ridge,shrimp,182,0.5,672.4524,106,201,2067.0
+own ridge,shrimp,182,0.75,1151.3844,146,201,2067.0
+own ridge,shrimp,182,0.9,1717.5684,177,201,2067.0
+own ridge,shrimp,364,0.1,159.9398,19,201,2067.0
+own ridge,shrimp,364,0.5,655.6292,99,201,2067.0
+own ridge,shrimp,364,0.75,1108.2566,147,201,2067.0
+own ridge,shrimp,364,0.9,1650.0129,179,201,2067.0
+own ridge,steak,7,0.1,300.4139,25,201,4315.0
+own ridge,steak,7,0.5,1247.6058,97,201,4315.0
+own ridge,steak,7,0.75,2168.4917,146,201,4315.0
+own ridge,steak,7,0.9,3529.7671,178,201,4315.0
+own ridge,steak,14,0.1,290.4773,20,201,4315.0
+own ridge,steak,14,0.5,1148.5174,98,201,4315.0
+own ridge,steak,14,0.75,2092.0561,144,201,4315.0
+own ridge,steak,14,0.9,3296.824,174,201,4315.0
+own ridge,steak,28,0.1,266.926,18,201,4315.0
+own ridge,steak,28,0.5,1115.901,98,201,4315.0
+own ridge,steak,28,0.75,1985.7158,142,201,4315.0
+own ridge,steak,28,0.9,3147.5154,178,201,4315.0
+own ridge,steak,56,0.1,262.2664,18,201,4315.0
+own ridge,steak,56,0.5,1112.0678,93,201,4315.0
+own ridge,steak,56,0.75,1938.8162,147,201,4315.0
+own ridge,steak,56,0.9,2982.8117,181,201,4315.0
+own ridge,steak,91,0.1,255.7175,21,201,4315.0
+own ridge,steak,91,0.5,1125.913,94,201,4315.0
+own ridge,steak,91,0.75,1968.6194,150,201,4315.0
+own ridge,steak,91,0.9,3119.0651,184,201,4315.0
+own ridge,steak,182,0.1,246.3267,17,201,4315.0
+own ridge,steak,182,0.5,1143.8951,101,201,4315.0
+own ridge,steak,182,0.75,1998.8851,151,201,4315.0
+own ridge,steak,182,0.9,3165.8871,177,201,4315.0
+own ridge,steak,364,0.1,242.3065,19,201,4315.0
+own ridge,steak,364,0.5,1114.3789,109,201,4315.0
+own ridge,steak,364,0.75,1961.4979,154,201,4315.0
+own ridge,steak,364,0.9,3021.168,181,201,4315.0
+pattern,calamari,7,0.1,116.3427,57,201,763.0
+pattern,calamari,7,0.5,417.7627,101,201,763.0
+pattern,calamari,7,0.75,754.1173,124,201,763.0
+pattern,calamari,7,0.9,1303.6853,153,201,763.0
+pattern,calamari,14,0.1,117.5532,57,201,763.0
+pattern,calamari,14,0.5,416.5742,100,201,763.0
+pattern,calamari,14,0.75,741.4887,131,201,763.0
+pattern,calamari,14,0.9,1279.8151,152,201,763.0
+pattern,calamari,28,0.1,115.1403,58,201,763.0
+pattern,calamari,28,0.5,408.722,103,201,763.0
+pattern,calamari,28,0.75,731.8638,127,201,763.0
+pattern,calamari,28,0.9,1231.012,153,201,763.0
+pattern,calamari,56,0.1,112.1169,56,201,763.0
+pattern,calamari,56,0.5,408.3008,104,201,763.0
+pattern,calamari,56,0.75,727.3441,130,201,763.0
+pattern,calamari,56,0.9,1184.4232,158,201,763.0
+pattern,calamari,91,0.1,111.2638,53,201,763.0
+pattern,calamari,91,0.5,408.3601,104,201,763.0
+pattern,calamari,91,0.75,725.0697,131,201,763.0
+pattern,calamari,91,0.9,1185.4144,158,201,763.0
+pattern,calamari,182,0.1,111.9161,55,201,763.0
+pattern,calamari,182,0.5,408.439,105,201,763.0
+pattern,calamari,182,0.75,725.3232,131,201,763.0
+pattern,calamari,182,0.9,1188.3233,158,201,763.0
+pattern,calamari,364,0.1,109.3922,51,201,763.0
+pattern,calamari,364,0.5,407.9132,104,201,763.0
+pattern,calamari,364,0.75,728.2315,130,201,763.0
+pattern,calamari,364,0.9,1194.0561,158,201,763.0
+pattern,chicken,7,0.1,458.0223,20,201,6290.0
+pattern,chicken,7,0.5,2016.1677,71,201,6290.0
+pattern,chicken,7,0.75,3311.0249,117,201,6290.0
+pattern,chicken,7,0.9,4697.4415,162,201,6290.0
+pattern,chicken,14,0.1,455.279,22,201,6290.0
+pattern,chicken,14,0.5,1959.0225,78,201,6290.0
+pattern,chicken,14,0.75,3130.2157,126,201,6290.0
+pattern,chicken,14,0.9,4349.3172,173,201,6290.0
+pattern,chicken,28,0.1,455.3198,22,201,6290.0
+pattern,chicken,28,0.5,1939.2814,73,201,6290.0
+pattern,chicken,28,0.75,3185.8455,123,201,6290.0
+pattern,chicken,28,0.9,4498.4226,173,201,6290.0
+pattern,chicken,56,0.1,446.3166,21,201,6290.0
+pattern,chicken,56,0.5,1955.819,72,201,6290.0
+pattern,chicken,56,0.75,3202.7598,122,201,6290.0
+pattern,chicken,56,0.9,4544.6014,173,201,6290.0
+pattern,chicken,91,0.1,445.1697,21,201,6290.0
+pattern,chicken,91,0.5,1954.2206,73,201,6290.0
+pattern,chicken,91,0.75,3179.7528,124,201,6290.0
+pattern,chicken,91,0.9,4547.5322,173,201,6290.0
+pattern,chicken,182,0.1,446.0533,21,201,6290.0
+pattern,chicken,182,0.5,1952.1923,74,201,6290.0
+pattern,chicken,182,0.75,3182.3521,124,201,6290.0
+pattern,chicken,182,0.9,4556.1334,173,201,6290.0
+pattern,chicken,364,0.1,442.5205,21,201,6290.0
+pattern,chicken,364,0.5,1967.286,69,201,6290.0
+pattern,chicken,364,0.75,3211.7502,122,201,6290.0
+pattern,chicken,364,0.9,4573.0844,173,201,6290.0
+pattern,fish,7,0.1,108.4668,46,201,869.0
+pattern,fish,7,0.5,422.676,104,201,869.0
+pattern,fish,7,0.75,763.8631,132,201,869.0
+pattern,fish,7,0.9,1275.9708,149,201,869.0
+pattern,fish,14,0.1,105.0484,52,201,869.0
+pattern,fish,14,0.5,410.3475,97,201,869.0
+pattern,fish,14,0.75,731.3305,134,201,869.0
+pattern,fish,14,0.9,1188.8902,154,201,869.0
+pattern,fish,28,0.1,106.8195,52,201,869.0
+pattern,fish,28,0.5,412.9017,98,201,869.0
+pattern,fish,28,0.75,717.5568,133,201,869.0
+pattern,fish,28,0.9,1175.1926,155,201,869.0
+pattern,fish,56,0.1,104.6034,49,201,869.0
+pattern,fish,56,0.5,414.1227,96,201,869.0
+pattern,fish,56,0.75,706.9947,129,201,869.0
+pattern,fish,56,0.9,1063.5102,160,201,869.0
+pattern,fish,91,0.1,103.7564,48,201,869.0
+pattern,fish,91,0.5,414.1372,96,201,869.0
+pattern,fish,91,0.75,704.6528,129,201,869.0
+pattern,fish,91,0.9,1064.5381,160,201,869.0
+pattern,fish,182,0.1,104.4089,49,201,869.0
+pattern,fish,182,0.5,414.1561,96,201,869.0
+pattern,fish,182,0.75,704.9268,129,201,869.0
+pattern,fish,182,0.9,1067.5648,159,201,869.0
+pattern,fish,364,0.1,101.9081,46,201,869.0
+pattern,fish,364,0.5,414.1265,93,201,869.0
+pattern,fish,364,0.75,707.9145,127,201,869.0
+pattern,fish,364,0.9,1073.8987,158,201,869.0
+pattern,koefte,7,0.1,344.2851,27,201,4333.0
+pattern,koefte,7,0.5,1433.6227,97,201,4333.0
+pattern,koefte,7,0.75,2329.9202,139,201,4333.0
+pattern,koefte,7,0.9,3259.488,174,201,4333.0
+pattern,koefte,14,0.1,343.6421,27,201,4333.0
+pattern,koefte,14,0.5,1434.7827,94,201,4333.0
+pattern,koefte,14,0.75,2322.4385,129,201,4333.0
+pattern,koefte,14,0.9,3124.9187,171,201,4333.0
+pattern,koefte,28,0.1,343.7507,26,201,4333.0
+pattern,koefte,28,0.5,1429.6802,100,201,4333.0
+pattern,koefte,28,0.75,2386.8267,128,201,4333.0
+pattern,koefte,28,0.9,3163.9272,172,201,4333.0
+pattern,koefte,56,0.1,335.3933,23,201,4333.0
+pattern,koefte,56,0.5,1448.3539,99,201,4333.0
+pattern,koefte,56,0.75,2456.4173,132,201,4333.0
+pattern,koefte,56,0.9,3404.4262,172,201,4333.0
+pattern,koefte,91,0.1,334.5851,20,201,4333.0
+pattern,koefte,91,0.5,1448.5023,99,201,4333.0
+pattern,koefte,91,0.75,2446.4914,136,201,4333.0
+pattern,koefte,91,0.9,3406.3166,172,201,4333.0
+pattern,koefte,182,0.1,335.163,23,201,4333.0
+pattern,koefte,182,0.5,1448.6951,99,201,4333.0
+pattern,koefte,182,0.75,2447.5251,134,201,4333.0
+pattern,koefte,182,0.9,3411.8644,172,201,4333.0
+pattern,koefte,364,0.1,333.4666,19,201,4333.0
+pattern,koefte,364,0.5,1448.1561,95,201,4333.0
+pattern,koefte,364,0.75,2460.4181,132,201,4333.0
+pattern,koefte,364,0.9,3424.7184,171,201,4333.0
+pattern,lamb,7,0.1,487.7216,22,201,6555.0
+pattern,lamb,7,0.5,2044.8142,85,201,6555.0
+pattern,lamb,7,0.75,3293.1507,143,201,6555.0
+pattern,lamb,7,0.9,4815.8127,181,201,6555.0
+pattern,lamb,14,0.1,484.2033,24,201,6555.0
+pattern,lamb,14,0.5,2010.7151,85,201,6555.0
+pattern,lamb,14,0.75,3150.6852,144,201,6555.0
+pattern,lamb,14,0.9,4522.3202,183,201,6555.0
+pattern,lamb,28,0.1,485.6576,23,201,6555.0
+pattern,lamb,28,0.5,2044.7142,86,201,6555.0
+pattern,lamb,28,0.75,3137.6794,137,201,6555.0
+pattern,lamb,28,0.9,4402.4949,181,201,6555.0
+pattern,lamb,56,0.1,474.3516,21,201,6555.0
+pattern,lamb,56,0.5,2012.3166,85,201,6555.0
+pattern,lamb,56,0.75,3116.6007,141,201,6555.0
+pattern,lamb,56,0.9,4689.2313,182,201,6555.0
+pattern,lamb,91,0.1,473.299,21,201,6555.0
+pattern,lamb,91,0.5,2011.4856,85,201,6555.0
+pattern,lamb,91,0.75,3111.5776,145,201,6555.0
+pattern,lamb,91,0.9,4688.3041,182,201,6555.0
+pattern,lamb,182,0.1,474.11,21,201,6555.0
+pattern,lamb,182,0.5,2010.4064,85,201,6555.0
+pattern,lamb,182,0.75,3111.925,145,201,6555.0
+pattern,lamb,182,0.9,4685.5832,182,201,6555.0
+pattern,lamb,364,0.1,471.6484,19,201,6555.0
+pattern,lamb,364,0.5,2017.7473,85,201,6555.0
+pattern,lamb,364,0.75,3119.9592,139,201,6555.0
+pattern,lamb,364,0.9,4680.2208,182,201,6555.0
+pattern,shrimp,7,0.1,172.7777,34,201,2067.0
+pattern,shrimp,7,0.5,790.7497,86,201,2067.0
+pattern,shrimp,7,0.75,1396.7591,128,201,2067.0
+pattern,shrimp,7,0.9,2274.9358,160,201,2067.0
+pattern,shrimp,14,0.1,175.0464,35,201,2067.0
+pattern,shrimp,14,0.5,768.12,89,201,2067.0
+pattern,shrimp,14,0.75,1312.5609,127,201,2067.0
+pattern,shrimp,14,0.9,2021.3717,164,201,2067.0
+pattern,shrimp,28,0.1,173.8896,34,201,2067.0
+pattern,shrimp,28,0.5,760.8168,86,201,2067.0
+pattern,shrimp,28,0.75,1304.1583,129,201,2067.0
+pattern,shrimp,28,0.9,1978.478,167,201,2067.0
+pattern,shrimp,56,0.1,171.6877,33,201,2067.0
+pattern,shrimp,56,0.5,763.629,86,201,2067.0
+pattern,shrimp,56,0.75,1312.39,129,201,2067.0
+pattern,shrimp,56,0.9,1958.2737,166,201,2067.0
+pattern,shrimp,91,0.1,170.6717,33,201,2067.0
+pattern,shrimp,91,0.5,763.4301,87,201,2067.0
+pattern,shrimp,91,0.75,1306.9911,130,201,2067.0
+pattern,shrimp,91,0.9,1959.6836,166,201,2067.0
+pattern,shrimp,182,0.1,171.4545,33,201,2067.0
+pattern,shrimp,182,0.5,763.1931,87,201,2067.0
+pattern,shrimp,182,0.75,1307.6049,130,201,2067.0
+pattern,shrimp,182,0.9,1963.8211,166,201,2067.0
+pattern,shrimp,364,0.1,168.4355,32,201,2067.0
+pattern,shrimp,364,0.5,764.9926,86,201,2067.0
+pattern,shrimp,364,0.75,1314.5249,127,201,2067.0
+pattern,shrimp,364,0.9,1972.3352,165,201,2067.0
+pattern,steak,7,0.1,320.5871,25,201,4315.0
+pattern,steak,7,0.5,1396.6616,85,201,4315.0
+pattern,steak,7,0.75,2454.4556,128,201,4315.0
+pattern,steak,7,0.9,3801.4933,168,201,4315.0
+pattern,steak,14,0.1,322.2991,25,201,4315.0
+pattern,steak,14,0.5,1394.4438,86,201,4315.0
+pattern,steak,14,0.75,2420.0482,133,201,4315.0
+pattern,steak,14,0.9,3632.7285,173,201,4315.0
+pattern,steak,28,0.1,318.4616,25,201,4315.0
+pattern,steak,28,0.5,1393.624,89,201,4315.0
+pattern,steak,28,0.75,2426.4347,134,201,4315.0
+pattern,steak,28,0.9,3628.8708,169,201,4315.0
+pattern,steak,56,0.1,312.0527,24,201,4315.0
+pattern,steak,56,0.5,1398.684,87,201,4315.0
+pattern,steak,56,0.75,2413.1202,133,201,4315.0
+pattern,steak,56,0.9,3653.3655,173,201,4315.0
+pattern,steak,91,0.1,311.1189,23,201,4315.0
+pattern,steak,91,0.5,1398.3354,87,201,4315.0
+pattern,steak,91,0.75,2403.5938,133,201,4315.0
+pattern,steak,91,0.9,3655.2143,173,201,4315.0
+pattern,steak,182,0.1,311.8252,24,201,4315.0
+pattern,steak,182,0.5,1397.8825,87,201,4315.0
+pattern,steak,182,0.75,2404.7081,133,201,4315.0
+pattern,steak,182,0.9,3660.6399,173,201,4315.0
+pattern,steak,364,0.1,309.1886,22,201,4315.0
+pattern,steak,364,0.5,1401.2611,84,201,4315.0
+pattern,steak,364,0.75,2416.8345,132,201,4315.0
+pattern,steak,364,0.9,3671.3323,173,201,4315.0
+weekday average,calamari,7,0.1,255.4222,122,201,763.0
+weekday average,calamari,7,0.5,457.2,122,201,763.0
+weekday average,calamari,7,0.75,911.2,122,201,763.0
+weekday average,calamari,7,0.9,2273.2,122,201,763.0
+weekday average,calamari,14,0.1,96.9222,33,201,763.0
+weekday average,calamari,14,0.5,443.5,112,201,763.0
+weekday average,calamari,14,0.75,749.25,148,201,763.0
+weekday average,calamari,14,0.9,1176.5,174,201,763.0
+weekday average,calamari,28,0.1,100.2667,28,201,763.0
+weekday average,calamari,28,0.5,405.1726,113,201,763.0
+weekday average,calamari,28,0.75,695.9167,145,201,763.0
+weekday average,calamari,28,0.9,1030.0,171,201,763.0
+weekday average,calamari,56,0.1,87.6116,24,201,763.0
+weekday average,calamari,56,0.5,370.2709,110,201,763.0
+weekday average,calamari,56,0.75,647.4012,150,201,763.0
+weekday average,calamari,56,0.9,915.3524,178,201,763.0
+weekday average,calamari,91,0.1,81.4355,24,201,763.0
+weekday average,calamari,91,0.5,364.0241,110,201,763.0
+weekday average,calamari,91,0.75,632.8723,153,201,763.0
+weekday average,calamari,91,0.9,883.4451,179,201,763.0
+weekday average,calamari,182,0.1,81.7126,22,201,763.0
+weekday average,calamari,182,0.5,362.3048,116,201,763.0
+weekday average,calamari,182,0.75,612.4992,154,201,763.0
+weekday average,calamari,182,0.9,848.7747,182,201,763.0
+weekday average,calamari,364,0.1,78.4828,23,201,763.0
+weekday average,calamari,364,0.5,361.3937,117,201,763.0
+weekday average,calamari,364,0.75,617.6701,159,201,763.0
+weekday average,calamari,364,0.9,887.3494,189,201,763.0
+weekday average,chicken,7,0.1,903.0889,92,201,6290.0
+weekday average,chicken,7,0.5,1886.2,92,201,6290.0
+weekday average,chicken,7,0.75,4098.2,92,201,6290.0
+weekday average,chicken,7,0.9,10734.2,92,201,6290.0
+weekday average,chicken,14,0.1,465.0889,24,201,6290.0
+weekday average,chicken,14,0.5,1613.5,94,201,6290.0
+weekday average,chicken,14,0.75,2709.25,152,201,6290.0
+weekday average,chicken,14,0.9,4184.2,175,201,6290.0
+weekday average,chicken,28,0.1,398.5,20,201,6290.0
+weekday average,chicken,28,0.5,1533.7424,93,201,6290.0
+weekday average,chicken,28,0.75,2616.9167,138,201,6290.0
+weekday average,chicken,28,0.9,3904.8167,170,201,6290.0
+weekday average,chicken,56,0.1,380.7356,18,201,6290.0
+weekday average,chicken,56,0.5,1426.0561,85,201,6290.0
+weekday average,chicken,56,0.75,2453.2321,140,201,6290.0
+weekday average,chicken,56,0.9,3886.3355,173,201,6290.0
+weekday average,chicken,91,0.1,358.5666,18,201,6290.0
+weekday average,chicken,91,0.5,1401.3441,86,201,6290.0
+weekday average,chicken,91,0.75,2392.3794,144,201,6290.0
+weekday average,chicken,91,0.9,3888.5623,173,201,6290.0
+weekday average,chicken,182,0.1,364.8865,15,201,6290.0
+weekday average,chicken,182,0.5,1415.3398,85,201,6290.0
+weekday average,chicken,182,0.75,2385.29,140,201,6290.0
+weekday average,chicken,182,0.9,3998.3443,175,201,6290.0
+weekday average,chicken,364,0.1,354.3559,15,201,6290.0
+weekday average,chicken,364,0.5,1414.7134,78,201,6290.0
+weekday average,chicken,364,0.75,2387.3664,138,201,6290.0
+weekday average,chicken,364,0.9,4057.7799,174,201,6290.0
+weekday average,fish,7,0.1,302.8,110,201,869.0
+weekday average,fish,7,0.5,517.2,110,201,869.0
+weekday average,fish,7,0.75,999.6,110,201,869.0
+weekday average,fish,7,0.9,2446.8,110,201,869.0
+weekday average,fish,14,0.1,112.1222,35,201,869.0
+weekday average,fish,14,0.5,441.5,113,201,869.0
+weekday average,fish,14,0.75,760.75,162,201,869.0
+weekday average,fish,14,0.9,1227.8,178,201,869.0
+weekday average,fish,28,0.1,93.8111,24,201,869.0
+weekday average,fish,28,0.5,397.9917,113,201,869.0
+weekday average,fish,28,0.75,692.125,160,201,869.0
+weekday average,fish,28,0.9,1078.1667,182,201,869.0
+weekday average,fish,56,0.1,91.1883,26,201,869.0
+weekday average,fish,56,0.5,368.3354,102,201,869.0
+weekday average,fish,56,0.75,622.5476,159,201,869.0
+weekday average,fish,56,0.9,965.3738,185,201,869.0
+weekday average,fish,91,0.1,84.5337,23,201,869.0
+weekday average,fish,91,0.5,359.5582,103,201,869.0
+weekday average,fish,91,0.75,627.5544,162,201,869.0
+weekday average,fish,91,0.9,1013.6095,185,201,869.0
+weekday average,fish,182,0.1,83.9847,24,201,869.0
+weekday average,fish,182,0.5,356.7073,103,201,869.0
+weekday average,fish,182,0.75,621.9918,163,201,869.0
+weekday average,fish,182,0.9,998.3827,188,201,869.0
+weekday average,fish,364,0.1,83.5141,24,201,869.0
+weekday average,fish,364,0.5,352.7931,108,201,869.0
+weekday average,fish,364,0.75,625.5973,164,201,869.0
+weekday average,fish,364,0.9,1011.5806,187,201,869.0
+weekday average,koefte,7,0.1,916.6444,114,201,4333.0
+weekday average,koefte,7,0.5,1480.2,114,201,4333.0
+weekday average,koefte,7,0.75,2748.2,114,201,4333.0
+weekday average,koefte,7,0.9,6552.2,114,201,4333.0
+weekday average,koefte,14,0.1,367.0444,32,201,4333.0
+weekday average,koefte,14,0.5,1344.0,105,201,4333.0
+weekday average,koefte,14,0.75,2199.5,155,201,4333.0
+weekday average,koefte,14,0.9,3204.6,177,201,4333.0
+weekday average,koefte,28,0.1,307.9981,21,201,4333.0
+weekday average,koefte,28,0.5,1254.4138,103,201,4333.0
+weekday average,koefte,28,0.75,1960.5,144,201,4333.0
+weekday average,koefte,28,0.9,2746.8667,179,201,4333.0
+weekday average,koefte,56,0.1,276.4321,19,201,4333.0
+weekday average,koefte,56,0.5,1182.3529,104,201,4333.0
+weekday average,koefte,56,0.75,1886.4119,149,201,4333.0
+weekday average,koefte,56,0.9,2789.086,178,201,4333.0
+weekday average,koefte,91,0.1,270.2225,17,201,4333.0
+weekday average,koefte,91,0.5,1195.4388,103,201,4333.0
+weekday average,koefte,91,0.75,1908.5682,150,201,4333.0
+weekday average,koefte,91,0.9,2860.3211,179,201,4333.0
+weekday average,koefte,182,0.1,272.714,22,201,4333.0
+weekday average,koefte,182,0.5,1235.7354,102,201,4333.0
+weekday average,koefte,182,0.75,2076.0889,143,201,4333.0
+weekday average,koefte,182,0.9,3192.4609,179,201,4333.0
+weekday average,koefte,364,0.1,274.1726,31,201,4333.0
+weekday average,koefte,364,0.5,1209.0399,102,201,4333.0
+weekday average,koefte,364,0.75,2033.0391,147,201,4333.0
+weekday average,koefte,364,0.9,2925.2599,180,201,4333.0
+weekday average,lamb,7,0.1,1276.9111,114,201,6555.0
+weekday average,lamb,7,0.5,2037.8,114,201,6555.0
+weekday average,lamb,7,0.75,3749.8,114,201,6555.0
+weekday average,lamb,7,0.9,8885.8,114,201,6555.0
+weekday average,lamb,14,0.1,494.4222,22,201,6555.0
+weekday average,lamb,14,0.5,1778.0,112,201,6555.0
+weekday average,lamb,14,0.75,3008.25,158,201,6555.0
+weekday average,lamb,14,0.9,4408.5,182,201,6555.0
+weekday average,lamb,28,0.1,471.0981,28,201,6555.0
+weekday average,lamb,28,0.5,1613.8941,99,201,6555.0
+weekday average,lamb,28,0.75,2578.3333,152,201,6555.0
+weekday average,lamb,28,0.9,3689.35,184,201,6555.0
+weekday average,lamb,56,0.1,429.2717,28,201,6555.0
+weekday average,lamb,56,0.5,1562.7355,105,201,6555.0
+weekday average,lamb,56,0.75,2508.5607,152,201,6555.0
+weekday average,lamb,56,0.9,3636.7214,181,201,6555.0
+weekday average,lamb,91,0.1,413.7183,30,201,6555.0
+weekday average,lamb,91,0.5,1596.3144,104,201,6555.0
+weekday average,lamb,91,0.75,2606.215,147,201,6555.0
+weekday average,lamb,91,0.9,3803.7282,182,201,6555.0
+weekday average,lamb,182,0.1,414.3658,22,201,6555.0
+weekday average,lamb,182,0.5,1613.1329,102,201,6555.0
+weekday average,lamb,182,0.75,2618.638,144,201,6555.0
+weekday average,lamb,182,0.9,3869.712,180,201,6555.0
+weekday average,lamb,364,0.1,399.5414,14,201,6555.0
+weekday average,lamb,364,0.5,1568.1964,89,201,6555.0
+weekday average,lamb,364,0.75,2612.7141,135,201,6555.0
+weekday average,lamb,364,0.9,3879.7425,172,201,6555.0
+weekday average,shrimp,7,0.1,446.3111,107,201,2067.0
+weekday average,shrimp,7,0.5,839.2,107,201,2067.0
+weekday average,shrimp,7,0.75,1723.2,107,201,2067.0
+weekday average,shrimp,7,0.9,4375.2,107,201,2067.0
+weekday average,shrimp,14,0.1,189.8333,20,201,2067.0
+weekday average,shrimp,14,0.5,725.5,99,201,2067.0
+weekday average,shrimp,14,0.75,1206.25,157,201,2067.0
+weekday average,shrimp,14,0.9,1765.1,181,201,2067.0
+weekday average,shrimp,28,0.1,167.5963,21,201,2067.0
+weekday average,shrimp,28,0.5,684.9801,102,201,2067.0
+weekday average,shrimp,28,0.75,1151.375,150,201,2067.0
+weekday average,shrimp,28,0.9,1668.5,178,201,2067.0
+weekday average,shrimp,56,0.1,158.5389,21,201,2067.0
+weekday average,shrimp,56,0.5,671.3581,100,201,2067.0
+weekday average,shrimp,56,0.75,1116.4881,144,201,2067.0
+weekday average,shrimp,56,0.9,1715.156,177,201,2067.0
+weekday average,shrimp,91,0.1,162.8797,26,201,2067.0
+weekday average,shrimp,91,0.5,659.4288,104,201,2067.0
+weekday average,shrimp,91,0.75,1131.1999,142,201,2067.0
+weekday average,shrimp,91,0.9,1676.5632,179,201,2067.0
+weekday average,shrimp,182,0.1,163.6623,22,201,2067.0
+weekday average,shrimp,182,0.5,678.9258,104,201,2067.0
+weekday average,shrimp,182,0.75,1145.7577,150,201,2067.0
+weekday average,shrimp,182,0.9,1737.9283,179,201,2067.0
+weekday average,shrimp,364,0.1,161.5057,19,201,2067.0
+weekday average,shrimp,364,0.5,656.2538,96,201,2067.0
+weekday average,shrimp,364,0.75,1107.2271,148,201,2067.0
+weekday average,shrimp,364,0.9,1633.4321,181,201,2067.0
+weekday average,steak,7,0.1,763.4,101,201,4315.0
+weekday average,steak,7,0.5,1467.4,101,201,4315.0
+weekday average,steak,7,0.75,3051.4,101,201,4315.0
+weekday average,steak,7,0.9,7803.4,101,201,4315.0
+weekday average,steak,14,0.1,357.2111,17,201,4315.0
+weekday average,steak,14,0.5,1238.0,96,201,4315.0
+weekday average,steak,14,0.75,2111.25,154,201,4315.0
+weekday average,steak,14,0.9,3389.2,175,201,4315.0
+weekday average,steak,28,0.1,288.3463,16,201,4315.0
+weekday average,steak,28,0.5,1135.3967,96,201,4315.0
+weekday average,steak,28,0.75,1933.2917,148,201,4315.0
+weekday average,steak,28,0.9,2925.8,177,201,4315.0
+weekday average,steak,56,0.1,268.4434,22,201,4315.0
+weekday average,steak,56,0.5,1119.9665,93,201,4315.0
+weekday average,steak,56,0.75,1942.1881,149,201,4315.0
+weekday average,steak,56,0.9,2950.3524,180,201,4315.0
+weekday average,steak,91,0.1,271.173,23,201,4315.0
+weekday average,steak,91,0.5,1140.5105,94,201,4315.0
+weekday average,steak,91,0.75,1959.6991,151,201,4315.0
+weekday average,steak,91,0.9,3061.7981,180,201,4315.0
+weekday average,steak,182,0.1,256.5265,19,201,4315.0
+weekday average,steak,182,0.5,1151.9902,102,201,4315.0
+weekday average,steak,182,0.75,2021.9979,151,201,4315.0
+weekday average,steak,182,0.9,3172.662,179,201,4315.0
+weekday average,steak,364,0.1,257.1039,22,201,4315.0
+weekday average,steak,364,0.5,1112.6746,107,201,4315.0
+weekday average,steak,364,0.75,1960.2596,153,201,4315.0
+weekday average,steak,364,0.9,2967.0672,182,201,4315.0

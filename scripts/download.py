@@ -1,4 +1,4 @@
-"""Download the bakery data into data/."""
+"""Download the bakery and restaurant data into data/ (7 MB)."""
 
 from new_kitchen.data import DATA_DIR, download
 

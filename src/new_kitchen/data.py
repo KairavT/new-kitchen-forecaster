@@ -16,6 +16,8 @@ URL = f"https://raw.githubusercontent.com/d3group/ddop/{COMMIT}/ddop/datasets/da
 FILES = {
     "bakery_data.csv": "7561736117e885503cf285bcd0744e8814777a4ed03749f268862511ebb6a62b",
     "bakery_target.csv": "525f7b30912ce29eebb123c5708196514081640ffb496ab940c325bddced99ab",
+    "yaz_data.csv": "fc857e32e4338817a7c184d157cd884f63866347d2efc02dd96c8cd2877d75d9",
+    "yaz_target.csv": "961f9202379aacb941ccc480a9ca33d56682646518a70a78e6bdf361e306b657",
 }
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 STORE_COLUMNS = ["is_holiday", "is_holiday_next2days", "is_schoolholiday", "rain", "temperature"]
@@ -23,7 +25,7 @@ PRODUCT_COLUMNS = ["promotion_currentweek", "promotion_lastweek"]
 
 
 def download(data_dir: Path = DATA_DIR) -> None:
-    """Fetch the files from a fixed commit and check they are the ones we audited."""
+    """Fetch the files (7 MB) from a fixed commit and check they are the ones we audited."""
     data_dir.mkdir(parents=True, exist_ok=True)
     context = ssl.create_default_context(cafile=certifi.where())
     for name, digest in FILES.items():
@@ -109,3 +111,9 @@ def load_panel(data_dir: Path = DATA_DIR) -> Panel:
     frame = pd.read_csv(data_dir / "bakery_data.csv", parse_dates=["date"])
     frame["demand"] = pd.read_csv(data_dir / "bakery_target.csv")["demand"]
     return make_panel(frame)
+
+
+def load_restaurant(data_dir: Path = DATA_DIR) -> pd.DataFrame:
+    """Portions of 7 main ingredients sold each day at YAZ, a restaurant in Stuttgart."""
+    dates = pd.read_csv(data_dir / "yaz_data.csv", parse_dates=["date"])["date"]
+    return pd.read_csv(data_dir / "yaz_target.csv").set_index(pd.DatetimeIndex(dates))
