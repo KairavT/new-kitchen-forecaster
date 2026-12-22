@@ -511,6 +511,7 @@ dependencies = [
     { name = "numpy" },
     { name = "pandas" },
     { name = "scikit-learn" },
+    { name = "threadpoolctl" },
 ]
 
 [package.dev-dependencies]
@@ -527,6 +528,7 @@ requires-dist = [
     { name = "numpy" },
     { name = "pandas" },
     { name = "scikit-learn" },
+    { name = "threadpoolctl", specifier = ">=3.8.0" },
 ]
 
 [package.metadata.requires-dev]
