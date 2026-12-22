@@ -22,6 +22,7 @@ def script(name, *arguments, root=ROOT):
         ("run_experiment.py", ["--period", "tomorrow"]),
         ("run_checks.py", ["everything"]),
         ("check_site_model.py", ["--period", "tomorrow"]),
+        ("plant_bugs.py", ["--workers", "many"]),
     ],
 )
 def test_wrong_arguments_stop_with_usage(name, arguments):
