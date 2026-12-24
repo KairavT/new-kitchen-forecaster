@@ -1,10 +1,13 @@
 """The commands in the README, run the way a reader would run them."""
 
+import json
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,6 +39,26 @@ def test_help_explains_the_choices(name):
     result = script(name, "--help")
     assert result.returncode == 0
     assert "README" in result.stdout or "weather" in result.stdout
+
+
+def test_site_files_match_the_saved_results():
+    """The page quotes these numbers, so an old copy of them would be a false claim."""
+    page = pd.DataFrame(json.loads((ROOT / "web" / "results.json").read_text()))
+    summary = pd.read_csv(ROOT / "results" / "summary.csv")
+    site = pd.read_csv(ROOT / "results" / "site_model.csv")
+    for column in ("own", "adaptive", "own_days_low", "own_days_high"):
+        both = page[column].notna()
+        np.testing.assert_allclose(page[column][both], summary[column][both])
+        assert np.isinf(summary[column][~both]).all()
+    week = site[(site["days"] == 7) & (site["quantile"] == 0.5)].iloc[0]
+    html = (ROOT / "web" / "index.html").read_text()
+    assert f'<span id="site-worth">{week["own_days_needed"]:.0f}</span>' in html
+
+    scores = pd.read_csv(ROOT / "results" / "restaurant.csv")
+    scores = scores[(scores["days"] == 7) & (scores["quantile"] == 0.5)]
+    error = (scores["cost"] / scores["demand"]).groupby(scores["method"]).mean()
+    assert f"{error['adaptive']:.1%} of sales" in html
+    assert f"{error['own ridge']:.1%} from" in html
 
 
 def test_summary_can_be_rebuilt_from_the_saved_scores(tmp_path):
