@@ -1,20 +1,20 @@
-// Black box: what a visitor may paste, what comes out, and what they are told when it is wrong.
+// Black box: what may be in a visitor's CSV, what comes out, and what they are told when it is wrong.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { clean, forecastNextWeek } from "../../web/forecast.js";
-import { dayToText, readTable, toCsv } from "../../web/table.js";
+import { dayToText, readText, toCsv } from "../../web/table.js";
 
 const model = JSON.parse(readFileSync(new URL("../../web/model.json", import.meta.url)));
 const lines = (n, line, start = "2026-03-02") =>
   Array.from({ length: n }, (_, i) => line(dayToText(Date.parse(start) / 86400000 + i), i)).join("\n");
 const read = (text) => {
-  const { names, rows } = readTable(text);
+  const { names, rows } = readText(text);
   return { names, rows: rows.map(({ day, sold }) => [dayToText(day), ...sold]) };
 };
 const plan = (text) => {
-  const { names, rows } = readTable(text);
+  const { names, rows } = readText(text);
   return forecastNextWeek(model, clean(rows, names));
 };
 
@@ -32,6 +32,8 @@ for (const [what, text] of Object.entries({
   "month first dates": "date,soup,pie\n3/14/2026,12,5\n3/15/2026,9,0",
   "day first dates": "date,soup,pie\n14/03/2026,12,5\n15/03/2026,9,0",
   "dots and a two digit year": "date,soup,pie\n14.3.26,12,5\n15.3.26,9,0",
+  "a title above the column names": "March sales\n\ndate,soup,pie\n2026-03-14,12,5\n2026-03-15,9,0",
+  "empty columns on the right": "date,soup,pie,,\n2026-03-14,12,5,,\n2026-03-15,9,0,,",
   "a time after the date": "date,soup,pie\n2026-03-14 21:00,12,5\n2026-03-15T21:00:00Z,9,0",
 })) {
   test(`reads ${what}`, () => assert.deepEqual(read(text), same));
@@ -48,28 +50,35 @@ test("column names are optional", () => {
   assert.deepEqual(read("2026-03-14,12,3").names, ["Item 1", "Item 2"]);
 });
 
+test("a name may run over two lines", () => {
+  const { names, rows } = read('date,"soup\n(large)"\n2026-03-14,1');
+  assert.deepEqual([names, rows], [["soup (large)"], [["2026-03-14", 1]]]);
+});
+
 test("a name may hold a comma or a quote", () => {
   assert.deepEqual(read('date,"soup, hot","6"" pie"\n2026-03-14,1,2').names, ["soup, hot", '6" pie']);
 });
 
 for (const [what, text, reason] of [
-  ["nothing", "", /Paste a table/],
-  ["only blank lines", "\n , \n", /Paste a table/],
+  ["nothing", "", /nothing in that file/],
+  ["only blank lines", "\n , \n", /nothing in that file/],
   ["only column names", "date,soup", /no sales under them/],
-  ["one column", "date\n2026-03-14", /at least one number/],
-  ["plain writing", "hello\nthere", /at least one number/],
-  ["a word for a date", "date,soup\nyesterday,4", /Line 2: "yesterday" is not a date/],
-  ["a word for a number", "date,soup\n2026-03-14,lots", /Line 2: "lots" is not a number/],
+  ["one column", "date\n2026-03-14", /what you sold in the next/],
+  ["plain writing", "hello\nthere", /what you sold in the next/],
+  ["a word for a date", "date,soup\nyesterday,4", /Row 2: "yesterday" is not a date/],
+  ["a word for a number", "date,soup\n2026-03-14,lots", /Row 2: "lots" is not a number/],
   ["a formula error", "date,soup\n2026-03-14,#REF!", /"#REF!" is not a number/],
-  ["a negative number", "date,soup\n2026-03-14,-3", /Line 2: -3 is below zero/],
+  ["a negative number", "date,soup\n2026-03-14,-3", /Row 2: -3 is below zero/],
   ["infinity", "date,soup\n2026-03-14,1e999", /is not a number/],
   ["a day that does not exist", "date,soup\n2026-02-30,4", /no such date/],
-  ["the same day twice", "date,soup\n2026-03-14,4\n2026-03-14,5", /Lines 2 and 3 are for the same day/],
+  ["the same day twice", "date,soup\n2026-03-14,4\n2026-03-14,5", /Rows 2 and 3 are for the same day/],
   ["the same item twice", "date,soup,soup\n2026-03-14,4,5", /both called "soup"/],
   ["dates that could be either", "date,soup\n3/4/2026,4\n3/5/2026,5", /day first or month first/],
   ["dates in both orders", "date,soup\n14/3/2026,4\n3/15/2026,5", /Use one order/],
   ["too many cells", "date,soup\n2026-03-14,4,5", /more numbers than there are items/],
-  ["an Excel file", "PK\u0003\u0004stuff", /Save the spreadsheet as CSV/],
+  ["a quote left open", 'date,"soup\n2026-03-14,4', /Row 1 has a quotation mark/],
+  ["a total under the table", "date,soup\n2026-03-14,4\nTotal,4", /Row 3: "Total" is not a date/],
+  ["a number without a date", "date,soup\n2026-03-14,4\n,5", /Row 3 has no date/],
   ["101 items", `date,${Array.from({ length: 101 }, (_, i) => `i${i}`)}\n2026-03-14,1`, /more than 100/],
   ["six days", lines(6, (d) => `${d},4`), /at least 7 days of sales. This has 6 days/],
   ["one day", "2026-03-14,4", /This has 1 day from/],

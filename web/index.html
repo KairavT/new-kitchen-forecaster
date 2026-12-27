@@ -10,7 +10,7 @@
     <title>New Kitchen Forecaster</title>
     <meta
       name="description"
-      content="Paste a week or more of sales and get a prep list for the next seven days."
+      content="Upload a week or more of sales and get a prep list for the next seven days."
     />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
@@ -20,7 +20,7 @@
     <header>
       <h1>A prep list for a kitchen that just opened</h1>
       <p class="lead">
-        Paste what you sold each day, one week at least. A model that has watched 33 bakery stores
+        Upload what you sold each day, one week at least. A model that has watched 33 bakery stores
         fills in what your own few days cannot tell it yet. Your sales stay in this browser.
       </p>
     </header>
@@ -30,27 +30,30 @@
 
       <section class="tool" aria-label="Prep list">
         <form class="entry" id="entry">
-          <label for="sales">Sales per day</label>
-          <p class="hint" id="hint">
-            First column the date, then a column for each item. Copying from a spreadsheet works.
-          </p>
-          <textarea
-            id="sales"
-            rows="13"
-            spellcheck="false"
-            autocomplete="off"
-            autocapitalize="off"
-            wrap="off"
-            aria-describedby="hint message"
-          ></textarea>
-          <p class="message" id="message" role="alert"></p>
-          <div class="actions">
-            <label class="button">
-              Open a CSV file
-              <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" />
+          <div class="drop" id="drop">
+            <h2>Your sales</h2>
+            <p class="hint" id="hint">
+              An Excel or CSV file with one row per day. First column the date, then a column for
+              each item.
+            </p>
+            <label class="button main">
+              Choose a file
+              <input
+                type="file"
+                id="file"
+                accept=".xlsx,.csv,.tsv,.txt,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                aria-describedby="hint message"
+              />
             </label>
-            <button type="button" id="use-sample">Use the sample</button>
+            <span class="or">or drop it here</span>
+            <p class="message" id="message" role="alert"></p>
           </div>
+          <p class="loaded" id="loaded" aria-live="polite"></p>
+          <p class="hint">
+            No file at hand?
+            <button type="button" class="link" id="use-sample">Use sample.csv</button> or
+            <a href="sample.csv" download>download it</a> to see the layout.
+          </p>
 
           <fieldset>
             <legend>Running out costs you</legend>

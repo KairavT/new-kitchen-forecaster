@@ -1,13 +1,14 @@
-// The page: read what was typed, forecast it, draw it.
+// The page: open a file of sales, forecast it, draw it.
 
 import { clean, forecastNextWeek, weekday } from "./forecast.js";
-import { dayToText, readTable, toCsv } from "./table.js";
+import { readFile } from "./file.js";
+import { dayToText, toCsv } from "./table.js";
 
-const LARGEST_FILE = 2_000_000;
+const SAMPLE = "sample.csv";
 const NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const $ = (id) => document.getElementById(id);
 const chosen = (name) => Number(document.querySelector(`input[name="${name}"]:checked`).value);
-const state = { model: null, sample: null, sampleText: "", sales: null, plan: null };
+const state = { model: null, sample: null, sampleBytes: null, sales: null, plan: null, turn: 0 };
 
 function make(tag, attributes = {}, ...children) {
   const svg = ["svg", "g", "line", "path", "circle", "rect", "text", "title"].includes(tag);
@@ -30,29 +31,42 @@ const percent = (value) => `${(value * 100).toFixed(1)}%`;
 
 // the prep list
 
-function update() {
-  const text = $("sales").value;
+/** Read a file and redraw. If it cannot be read, the last good list stays, greyed out. */
+async function openBytes(name, bytes) {
+  const turn = ++state.turn;
+  let file;
   try {
-    const { names, rows } = readTable(text);
-    state.sales = clean(rows, names, state.model.fewestDays);
-    state.plan = forecastNextWeek(state.model, state.sales);
-    showMessage("");
+    file = await readFile(bytes);
+    if (turn !== state.turn) return; // another file was picked in the meantime
+    const sales = clean(file.rows, file.names, state.model.fewestDays);
+    state.plan = forecastNextWeek(state.model, sales);
+    state.sales = sales;
   } catch (error) {
-    // the last good list stays, greyed out, so a half-typed line does not blank the page
-    showMessage(error.message);
+    if (turn === state.turn) showMessage(error.message, name);
     return;
   }
-  const items = state.sales.items.map((item) => item.name);
+  state.isSample = file.text === new TextDecoder().decode(state.sampleBytes);
+  showMessage("");
+  const { days, items } = state.sales;
+  const count = items.length === 1 ? "1 item" : `${items.length} items`;
+  const from = shortDate(days[0]);
+  const to = shortDate(days[days.length - 1]);
+  const year = new Date(days[days.length - 1] * 86400000).getUTCFullYear();
+  $("loaded").replaceChildren(
+    make("strong", {}, name),
+    `${file.sheet ? `, sheet "${file.sheet}"` : ""}: ${days.length} days, ${from} to ${to}, ${year}, ${count}`,
+  );
+  const names = items.map((item) => item.name);
   const before = $("item").value;
-  $("item").replaceChildren(...items.map((name) => make("option", { value: name }, name)));
-  if (items.includes(before)) $("item").value = before;
+  $("item").replaceChildren(...names.map((item) => make("option", { value: item }, item)));
+  if (names.includes(before)) $("item").value = before;
   drawList();
   drawItem();
 }
 
-function showMessage(text) {
-  $("message").textContent = text;
-  $("sales").setAttribute("aria-invalid", String(text !== ""));
+function showMessage(text, name = "") {
+  $("message").textContent = name ? `${name}: ${text}` : text;
+  $("file").setAttribute("aria-invalid", String(text !== ""));
   $("check").classList.toggle("stale", text !== "");
   $("save").disabled = text !== "";
 }
@@ -148,12 +162,6 @@ function key(...entries) {
   return make("ul", { class: "key" }, ...entries.map(item));
 }
 
-/** The real sales of the sample's hidden last week, while the sample is untouched. */
-function soldAfter(name) {
-  if ($("sales").value !== state.sampleText) return null;
-  return state.sample.sold.items[name];
-}
-
 function drawItem() {
   const box = $("item-chart");
   const name = $("item").value;
@@ -161,7 +169,8 @@ function drawItem() {
   const sold = items.find((item) => item.name === name).sold;
   const { amounts } = state.plan.items.find((item) => item.name === name);
   const plan = planned().find((item) => item.name === name).amounts;
-  const after = amounts && soldAfter(name);
+  // the week after the sample ends, which it leaves out
+  const after = amounts && state.isSample ? state.sample.sold.items[name] : null;
 
   const shown = Math.min(days.length, box.clientWidth < 600 ? 14 : 28);
   const past = sold.slice(-shown);
@@ -303,46 +312,50 @@ async function load(name) {
   return response.json();
 }
 
-function sampleText({ dates, items }) {
-  const names = Object.keys(items);
-  const lines = dates.map((date, i) => [date, ...names.map((name) => items[name][i])].join(","));
-  return [["date", ...names].join(","), ...lines].join("\n");
+async function openPicked(files) {
+  if (files.length > 1) showMessage("One file at a time, please.");
+  else if (files.length) await openBytes(files[0].name, new Uint8Array(await files[0].arrayBuffer()));
 }
 
-function useSample() {
-  $("sales").value = state.sampleText;
-  update();
-}
-
-async function openFile() {
-  const [file] = $("file").files;
-  $("file").value = "";
-  if (!file) return;
-  if (file.size > LARGEST_FILE) {
-    showMessage("That file is over 2 MB. Daily sales should be far smaller. Is it the right one?");
-    return;
-  }
-  $("sales").value = await file.text();
-  update();
+/** A file may be dropped anywhere, because missing the box would make the browser leave the page. */
+function acceptDrops() {
+  const hasFile = (event) => event.dataTransfer?.types.includes("Files");
+  const highlight = (on) => $("drop").classList.toggle("over", on);
+  window.addEventListener("dragover", (event) => {
+    if (!hasFile(event)) return;
+    event.preventDefault();
+    highlight(true);
+  });
+  window.addEventListener("dragleave", (event) => {
+    if (!event.relatedTarget) highlight(false);
+  });
+  window.addEventListener("drop", (event) => {
+    if (!hasFile(event)) return;
+    event.preventDefault();
+    highlight(false);
+    openPicked([...event.dataTransfer.files]);
+  });
 }
 
 async function start() {
   try {
     const names = ["model.json", "sample.json", "results.json"];
     [state.model, state.sample, state.results] = await Promise.all(names.map(load));
+    const sample = await fetch(SAMPLE);
+    if (!sample.ok) throw new Error(`${SAMPLE} did not load`);
+    state.sampleBytes = new Uint8Array(await sample.arrayBuffer());
   } catch {
     showMessage("The forecaster did not load. Check your connection and reload the page.");
     return;
   }
-  state.sampleText = sampleText(state.sample.sales);
-  let waiting;
-  $("sales").addEventListener("input", () => {
-    clearTimeout(waiting);
-    waiting = setTimeout(update, 300);
-  });
   $("entry").addEventListener("submit", (event) => event.preventDefault());
-  $("use-sample").addEventListener("click", useSample);
-  $("file").addEventListener("change", openFile);
+  $("use-sample").addEventListener("click", () => openBytes(SAMPLE, state.sampleBytes));
+  $("file").addEventListener("change", async () => {
+    const files = [...$("file").files];
+    $("file").value = ""; // so that the same file can be picked again after a fix
+    await openPicked(files);
+  });
+  acceptDrops();
   $("save").addEventListener("click", saveList);
   $("item").addEventListener("change", drawItem);
   for (const input of document.querySelectorAll('input[name="risk"]')) {
@@ -362,10 +375,11 @@ async function start() {
     if (state.sales) drawItem();
     drawResults();
   });
-  // typing that began before the model arrived is kept
-  if ($("sales").value.trim() === "") useSample();
-  else update();
   drawResults();
+  // a file picked before the model arrived comes before the sample
+  const early = [...$("file").files];
+  if (early.length) await openPicked(early);
+  else await openBytes(SAMPLE, state.sampleBytes);
 }
 
 start();

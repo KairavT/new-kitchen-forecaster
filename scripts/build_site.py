@@ -70,8 +70,8 @@ def table_to_json(sales: pd.DataFrame) -> dict:
     }
 
 
-def typical_sample(model: ChainModel, sales: pd.DataFrame) -> dict:
-    """Four weeks to paste in and the one after, from the latest week that went as the median did.
+def typical_sample(model: ChainModel, sales: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Four weeks to upload and the one after, from the latest week that went as the median did.
 
     Every week of the restaurant is forecast from the 28 days before it, and scored by how many
     of its amounts fell in the likely range.
@@ -85,8 +85,8 @@ def typical_sample(model: ChainModel, sales: pd.DataFrame) -> dict:
         )
     middle = sorted(inside.values())[len(inside) // 2]
     end = next(end for end, count in inside.items() if count == middle)
-    return {
-        "sales": table_to_json(sales.iloc[end - SAMPLE_DAYS : end]),
+    history = sales.iloc[end - SAMPLE_DAYS : end].rename_axis("date")
+    return history, {
         "sold": table_to_json(sales.iloc[end : end + HORIZON]),
         "weeks": len(inside),
         "inside": round(float(sum(inside.values())) / (len(inside) * HORIZON * sales.shape[1]), 4),
@@ -131,7 +131,9 @@ if __name__ == "__main__":
     threadpool_limits(1)
     write(ROOT / "web" / "model.json", pack_model(model))
 
-    write(ROOT / "web" / "sample.json", typical_sample(model, load_restaurant()[SAMPLE_ITEMS]))
+    history, after = typical_sample(model, load_restaurant()[SAMPLE_ITEMS])
+    history.to_csv(ROOT / "web" / "sample.csv")
+    write(ROOT / "web" / "sample.json", after)
 
     summary = pd.read_csv(ROOT / "results" / "summary.csv")
     scores = relative_cost(pd.read_csv(ROOT / "results" / "test.csv"))

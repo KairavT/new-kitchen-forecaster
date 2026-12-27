@@ -76,10 +76,6 @@ a {
   min-width: 0;
 }
 
-.entry > label {
-  font-weight: 600;
-}
-
 .hint,
 figcaption,
 footer,
@@ -89,37 +85,48 @@ footer,
   color: var(--soft);
 }
 
-textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #8a988f;
-  border-radius: 4px;
+.drop {
+  padding: 22px 20px 20px;
+  border: 2px dashed #8a988f;
+  border-radius: 6px;
   background: #fff;
-  color: inherit;
-  font: 16px/1.5 var(--mono);
-  font-size: max(16px, 0.9rem);
-  tab-size: 12;
-  resize: vertical;
 }
 
-textarea[aria-invalid="true"] {
-  border-color: var(--stamp);
+.drop.over {
+  border-color: var(--pad-ink);
+  background: var(--pad);
+}
+
+.drop .hint {
+  margin: 8px 0 16px;
+}
+
+.or {
+  margin-left: 10px;
+  color: var(--soft);
+}
+
+/* nothing to drop with on a phone */
+@media (hover: none) {
+  .or {
+    display: none;
+  }
+}
+
+.loaded {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
 }
 
 .message {
-  margin: 0;
+  margin: 14px 0 0;
+  overflow-wrap: anywhere;
   color: var(--stamp);
   font-weight: 600;
 }
 
 .message:empty {
   display: none;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
 }
 
 button,
@@ -133,6 +140,22 @@ button,
   font: inherit;
   font-size: 0.95rem;
   cursor: pointer;
+}
+
+.button.main {
+  border-color: var(--pad-ink);
+  background: var(--pad-ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 button:hover,
