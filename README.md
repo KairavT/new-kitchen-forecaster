@@ -4,7 +4,7 @@ How many days of sales does a new kitchen need before its forecasts are good, an
 
 Tested on 35 real bakery stores. With 7 days of its own sales and a model trained on the other stores, a new store forecasts the coming week as well as it would after 20 days on its own (95 percent interval 16 to 25). The advantage shrinks as the store builds its own history: 9 percent at 7 days, 2 percent at 3 months, nothing by 6 months.
 
-`web/` is a page that does it for any kitchen: paste the sales, get a prep list for the next 7 days. It runs in the browser, so the sales never leave it. That version sees only dates and sales, and its 7 days are worth 13 rather than 20.
+`web/` is a page that does it for any kitchen: upload the sales as an Excel or CSV file, get a prep list for the next 7 days. It runs in the browser, so the sales never leave it. That version sees only dates and sales, and its 7 days are worth 13 rather than 20.
 
 ![Forecast error against days of history for three methods](figures/history_length.png)
 
@@ -98,7 +98,7 @@ Most of the gain does not carry over from a bakery chain to a restaurant. What d
 
 ## The Website
 
-A kitchen that pastes its sales has no promotion calendar and no weather feed, so the site uses a second model, in `anywhere.py`. It learns from the same stores with each product in each store treated as a kitchen that sells one item, and sees nothing but dates and sales. Scored on the same test year, on stores it had not seen and against a rival that is told equally little:
+A kitchen that uploads its sales has no promotion calendar and no weather feed, so the site uses a second model, in `anywhere.py`. It learns from the same stores with each product in each store treated as a kitchen that sells one item, and sees nothing but dates and sales. Scored on the same test year, on stores it had not seen and against a rival that is told equally little:
 
 | Days of history | Own history only | With the other stores | Days needed without them | Same, at 3 to 1 |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@ A kitchen that pastes its sales has no promotion calendar and no weather feed, s
 
 Half of its training kitchens are copies whose sales jump up or down for good now and then. Without them it took a real jump for a blip: four weeks after sales doubled it planned for 1.4 times the old level, and with them 1.85 times. This was chosen on the tuning period, where it cost nothing at 7 days of history and under 1 percent at a year.
 
-`scripts/build_site.py` writes the fitted model to `web/model.json`, and `web/forecast.js` is the same forecaster in JavaScript, with no libraries. The sample on the page is the latest week of the restaurant that was forecast as well as its median week.
+`scripts/build_site.py` writes the fitted model to `web/model.json`, and `web/forecast.js` is the same forecaster in JavaScript, with no libraries. `web/xlsx.js` reads Excel workbooks without one too, since an .xlsx file is a zip of XML and browsers can unpack those. `web/sample.csv` is the four weeks before the latest week of the restaurant that was forecast as well as its median week.
 
 ### Hosting It
 
@@ -126,7 +126,7 @@ White box tests in `tests/whitebox/` know how the code works. They check single 
 
 Black box tests in `tests/blackbox/` only call the forecaster and the scripts the way a user would. They check bad input, menus that change, and things that must hold whatever the model learned: shuffled rows or an extra item change nothing, and a costlier shortage never means preparing less.
 
-The site has its own in `tests/site/`. The JavaScript has to match Python on 4,368 amounts for 51 made-up kitchens, and every kind of bad table has to be refused with a reason.
+The site has its own in `tests/site/`. The JavaScript has to match Python on 4,368 amounts for 51 made-up kitchens, workbooks saved by three different programs have to read the same as the CSV, and files that are broken, locked or something else have to be refused with a reason.
 
 Line coverage is 100 percent, but that only says the lines ran. `scripts/plant_bugs.py` puts 31 bugs into copies of the code one at a time, such as a day of future sales leaking in, and checks that a white box test fails. The first run planted 28 and missed 7, one of which was not really a bug and was swapped for one that was. All 31 are caught now.
 
