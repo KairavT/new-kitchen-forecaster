@@ -204,3 +204,33 @@ export function forecastNextWeek(model, sales) {
   });
   return { days: Array.from({ length: model.horizon }, (_, i) => last + 1 + i), items: plan };
 }
+
+/** The weekdays on which nothing at all was sold in the last 4 weeks, so the kitchen is shut then. */
+export function shutWeekdays({ days, items }) {
+  const shut = new Set(days.slice(-7).map(weekday));
+  days.forEach((day, i) => {
+    if (i >= days.length - 28 && items.some(({ sold }) => sold[i] > 0)) shut.delete(weekday(day));
+  });
+  return shut;
+}
+
+/**
+ * Forecast the last 7 days from the ones before and count how many landed in the likely range.
+ * Leaves out days the kitchen was shut and items it had no recent sales of. Null if there is too
+ * little before that week.
+ */
+export function checkLastWeek(model, { days, items }) {
+  const week = model.horizon;
+  const before = items.map(({ name, sold }) => ({ name, sold: sold.slice(0, -week) }));
+  const recent = before.map(({ sold }) => sold.slice(-model.levelDays).some((v) => v > 0));
+  if (days.length - week < model.fewestDays || !recent.includes(true)) return null;
+  const plan = forecastNextWeek(model, { days: days.slice(0, -week), items: before });
+  const real = items.map(({ sold }) => sold.slice(-week));
+  const open = Array.from({ length: week }, (_, i) => real.some((sold) => sold[i] > 0));
+  const checked = plan.items.map(({ name, amounts }, k) => {
+    if (!amounts || !recent[k]) return { name, amounts: null, inside: 0, of: 0 };
+    const hit = (v, i) => open[i] && v >= amounts[i][0] && v <= amounts[i][model.quantiles.length - 1];
+    return { name, amounts, inside: real[k].filter(hit).length, of: open.filter(Boolean).length };
+  });
+  return { items: checked, open, inside: sum(checked.map((c) => c.inside)), of: sum(checked.map((c) => c.of)) };
+}

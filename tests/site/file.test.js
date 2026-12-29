@@ -98,6 +98,16 @@ for (const [what, file, expected] of [
   test(`reads ${what}`, async () => assert.deepEqual(await read(file), expected));
 }
 
+test("reads a workbook with one row per sale", async () => {
+  const text = (at, value) => `<c r="${at}" t="inlineStr"><is><t>${value}</t></is></c>`;
+  const sale = (r, serial, item, qty) =>
+    `<row r="${r}">${text(`A${r}`, item)}<c r="B${r}" s="1"><v>${serial}</v></c><c r="C${r}"><v>${qty}</v></c></row>`;
+  const rows = [sale(2, 46095.5, "soup", 8), sale(3, 46095.7, "pie", 5), sale(4, 46095.8, "soup", 4), sale(5, 46096.5, "soup", 9)];
+  const file = workbook(`<row r="1">${text("A1", "Product")}${text("B1", "Sold at")}${text("C1", "Qty")}</row>${rows.join("")}`);
+  const sold = [["2026-03-14", 12, 5], ["2026-03-15", 9, 0]];
+  assert.deepEqual(await read(file), { names: ["soup", "pie"], rows: sold, sheet: null });
+});
+
 test("reads a date format with words and colours, and tells it from one without a date", async () => {
   const cells = `${head}<row r="2">${day}<c r="B2"><v>4</v></c></row>`;
   assert.deepEqual(await read(workbook(cells, { format: "[Red]dddd&quot; the &quot;d" })), soup(4));

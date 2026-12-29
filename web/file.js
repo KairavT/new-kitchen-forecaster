@@ -17,10 +17,10 @@ function decode(bytes) {
   }
 }
 
-/** { names, rows, sheet, text } or an Error to show as it is. `text` is only there for CSV. */
+/** { names, rows, leftOut, sheet } or an Error to show as it is. */
 export async function readFile(bytes) {
   if (bytes.length > LARGEST) {
-    throw new Error("That file is over 5 MB. Daily sales should be far smaller. Is it the right one?");
+    throw new Error("That file is over 5 MB. The last few months of sales are enough.");
   }
   if (startsWith(bytes, 0x50, 0x4b)) {
     const { rows, sheet } = await readXlsx(bytes);
@@ -33,5 +33,5 @@ export async function readFile(bytes) {
   if (text.includes("\0") || text.startsWith("%PDF")) {
     throw new Error("That is not an Excel or CSV file.");
   }
-  return { ...readText(text), sheet: null, text };
+  return { ...readText(text), sheet: null };
 }
