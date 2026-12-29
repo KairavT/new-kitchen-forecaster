@@ -4,7 +4,7 @@ How many days of sales does a new kitchen need before its forecasts are good, an
 
 Tested on 35 real bakery stores. With 7 days of its own sales and a model trained on the other stores, a new store forecasts the coming week as well as it would after 20 days on its own (95 percent interval 16 to 25). The advantage shrinks as the store builds its own history: 9 percent at 7 days, 2 percent at 3 months, nothing by 6 months.
 
-`web/` is a page that does it for any kitchen: upload the sales as an Excel or CSV file, get a prep list for the next 7 days. It runs in the browser, so the sales never leave it. That version sees only dates and sales, and its 7 days are worth 13 rather than 20.
+**[new-kitchen-forecaster.vercel.app](https://new-kitchen-forecaster.vercel.app)** does it for any kitchen: upload the sales as an Excel or CSV file, get a prep list for the next 7 days. It runs in the browser, so the sales never leave it. That version sees only dates and sales, and its 7 days are worth 13 rather than 20.
 
 ![Forecast error against days of history for three methods](figures/history_length.png)
 
@@ -112,10 +112,10 @@ Half of its training kitchens are copies whose sales jump up or down for good no
 
 ### Hosting It
 
-`web/` is the whole site: static files with relative links, so any static host will do, at the root of a domain or in a folder. There is no server, database or key. On Vercel:
+`web/` is the whole site: static files with relative links, so any static host will do, at the root of a domain or in a folder. There is no server, database or key. The live site is on Vercel, and this updates it:
 
 ```bash
-npx vercel web
+npx vercel deploy web --prod --project new-kitchen-forecaster
 ```
 
 To look at it first, run `python3 -m http.server --directory web` and open http://localhost:8000.
