@@ -36,8 +36,9 @@
               An Excel or CSV file with one row per day. First column the date, then a column for
               each item.
             </p>
+            <div id="picked" aria-live="polite"></div>
             <label class="button main">
-              Choose a file
+              <span id="choose">Choose a file</span>
               <input
                 type="file"
                 id="file"
@@ -48,7 +49,6 @@
             <span class="or">or drop it here</span>
             <p class="message" id="message" role="alert"></p>
           </div>
-          <p class="loaded" id="loaded" aria-live="polite"></p>
           <p class="hint">
             No file at hand?
             <button type="button" class="link" id="use-sample">Use sample.csv</button> or
@@ -71,12 +71,12 @@
           <div class="scroll" tabindex="0" role="region" aria-label="Prep list table">
             <table id="list"></table>
           </div>
-          <p class="note" id="note"></p>
-          <button type="button" id="save">Save as CSV</button>
+          <p class="note" id="note">Add your sales and the next 7 days show up here.</p>
+          <button type="button" id="save" hidden>Save as CSV</button>
         </div>
       </section>
 
-      <section class="look" id="look" aria-labelledby="look-title">
+      <section class="look" id="look" aria-labelledby="look-title" hidden>
         <div class="look-head">
           <h2 id="look-title">Where the numbers come from</h2>
           <label>Item <select id="item"></select></label>

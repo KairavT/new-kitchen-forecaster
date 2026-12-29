@@ -8,7 +8,7 @@ const SAMPLE = "sample.csv";
 const NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const $ = (id) => document.getElementById(id);
 const chosen = (name) => Number(document.querySelector(`input[name="${name}"]:checked`).value);
-const state = { model: null, sample: null, sampleBytes: null, sales: null, plan: null, turn: 0 };
+const state = { ready: null, model: null, sample: null, sampleBytes: null, sales: null, plan: null, turn: 0 };
 
 function make(tag, attributes = {}, ...children) {
   const svg = ["svg", "g", "line", "path", "circle", "rect", "text", "title"].includes(tag);
@@ -32,43 +32,65 @@ const percent = (value) => `${(value * 100).toFixed(1)}%`;
 // the prep list
 
 /** Read a file and redraw. If it cannot be read, the last good list stays, greyed out. */
-async function openBytes(name, bytes) {
+async function openFile(name, getBytes) {
   const turn = ++state.turn;
+  showFile(name, "Reading it");
+  showMessage("");
   let file;
   try {
-    file = await readFile(bytes);
+    await state.ready;
+    file = await readFile(await getBytes());
     if (turn !== state.turn) return; // another file was picked in the meantime
     const sales = clean(file.rows, file.names, state.model.fewestDays);
     state.plan = forecastNextWeek(state.model, sales);
     state.sales = sales;
   } catch (error) {
-    if (turn === state.turn) showMessage(error.message, name);
+    if (turn !== state.turn) return;
+    showFile(name);
+    $("picked").firstChild.classList.add("bad");
+    showMessage(error.message);
+    markStale(true);
     return;
   }
+  state.name = name;
   state.isSample = file.text === new TextDecoder().decode(state.sampleBytes);
   showMessage("");
+  markStale(false);
   const { days, items } = state.sales;
   const count = items.length === 1 ? "1 item" : `${items.length} items`;
   const from = shortDate(days[0]);
   const to = shortDate(days[days.length - 1]);
   const year = new Date(days[days.length - 1] * 86400000).getUTCFullYear();
-  $("loaded").replaceChildren(
-    make("strong", {}, name),
-    `${file.sheet ? `, sheet "${file.sheet}"` : ""}: ${days.length} days, ${from} to ${to}, ${year}, ${count}`,
-  );
+  const sheet = file.sheet ? `Sheet "${file.sheet}", ` : "";
+  showFile(name, `${sheet}${days.length} days, ${from} to ${to}, ${year}, ${count}`);
   const names = items.map((item) => item.name);
   const before = $("item").value;
   $("item").replaceChildren(...names.map((item) => make("option", { value: item }, item)));
   if (names.includes(before)) $("item").value = before;
+  $("look").hidden = false;
+  $("save").hidden = false;
   drawList();
   drawItem();
 }
 
-function showMessage(text, name = "") {
-  $("message").textContent = name ? `${name}: ${text}` : text;
+/** The file's name, inside the box it was dropped on. */
+function showFile(name, about = "") {
+  const page = make("svg", { viewBox: "0 0 20 24", "aria-hidden": "true" });
+  page.append(make("path", { d: "M2 1h10l6 6v16H2zM12 1v6h6" }));
+  const words = make("p", {}, make("strong", {}, name));
+  if (about) words.append(make("span", {}, about));
+  $("picked").replaceChildren(make("div", { class: "file" }, page, words));
+  $("choose").textContent = "Choose another file";
+}
+
+function showMessage(text) {
+  $("message").textContent = text;
   $("file").setAttribute("aria-invalid", String(text !== ""));
-  $("check").classList.toggle("stale", text !== "");
-  $("save").disabled = text !== "";
+}
+
+function markStale(stale) {
+  $("check").classList.toggle("stale", stale);
+  $("save").disabled = stale;
 }
 
 function planned() {
@@ -99,7 +121,7 @@ function drawList() {
   const length = state.sales.days.length;
   const enough = { 0.5: "1 day in 2", 0.75: "3 days in 4", 0.9: "9 days in 10" }[chosen("risk")];
   $("note").textContent =
-    `From ${length} days of sales. Meant to be enough on ${enough}. ` +
+    `From the ${length} days of sales in ${state.name}. Meant to be enough on ${enough}. ` +
     "Add or take away for holidays and events.";
 }
 
@@ -312,9 +334,29 @@ async function load(name) {
   return response.json();
 }
 
-async function openPicked(files) {
+async function loadAll() {
+  try {
+    const names = ["model.json", "sample.json", "results.json"];
+    [state.model, state.sample, state.results] = await Promise.all(names.map(load));
+    const sample = await fetch(SAMPLE);
+    if (!sample.ok) throw new Error(`${SAMPLE} did not load`);
+    state.sampleBytes = new Uint8Array(await sample.arrayBuffer());
+  } catch {
+    throw new Error("The forecaster did not load. Check your connection and reload the page.");
+  }
+}
+
+async function bytesOf(file) {
+  try {
+    return new Uint8Array(await file.arrayBuffer());
+  } catch {
+    throw new Error("This could not be opened. If it is a folder, pick the file inside it.");
+  }
+}
+
+function openPicked(files) {
   if (files.length > 1) showMessage("One file at a time, please.");
-  else if (files.length) await openBytes(files[0].name, new Uint8Array(await files[0].arrayBuffer()));
+  else if (files.length) openFile(files[0].name, () => bytesOf(files[0]));
 }
 
 /** A file may be dropped anywhere, because missing the box would make the browser leave the page. */
@@ -338,23 +380,15 @@ function acceptDrops() {
 }
 
 async function start() {
-  try {
-    const names = ["model.json", "sample.json", "results.json"];
-    [state.model, state.sample, state.results] = await Promise.all(names.map(load));
-    const sample = await fetch(SAMPLE);
-    if (!sample.ok) throw new Error(`${SAMPLE} did not load`);
-    state.sampleBytes = new Uint8Array(await sample.arrayBuffer());
-  } catch {
-    showMessage("The forecaster did not load. Check your connection and reload the page.");
-    return;
-  }
+  state.ready = loadAll(); // a file can be picked while this is on its way
   $("entry").addEventListener("submit", (event) => event.preventDefault());
-  $("use-sample").addEventListener("click", () => openBytes(SAMPLE, state.sampleBytes));
-  $("file").addEventListener("change", async () => {
+  $("use-sample").addEventListener("click", () => openFile(SAMPLE, () => state.sampleBytes));
+  const openInput = () => {
     const files = [...$("file").files];
     $("file").value = ""; // so that the same file can be picked again after a fix
-    await openPicked(files);
-  });
+    openPicked(files);
+  };
+  $("file").addEventListener("change", openInput);
   acceptDrops();
   $("save").addEventListener("click", saveList);
   $("item").addEventListener("change", drawItem);
@@ -364,6 +398,13 @@ async function start() {
       drawList();
       drawItem();
     });
+  }
+  openInput(); // a file picked before this script ran
+  try {
+    await state.ready;
+  } catch (error) {
+    showMessage(error.message);
+    return;
   }
   for (const input of document.querySelectorAll('input[name="price"]')) {
     input.addEventListener("change", drawResults);
@@ -376,10 +417,6 @@ async function start() {
     drawResults();
   });
   drawResults();
-  // a file picked before the model arrived comes before the sample
-  const early = [...$("file").files];
-  if (early.length) await openPicked(early);
-  else await openBytes(SAMPLE, state.sampleBytes);
 }
 
 start();
