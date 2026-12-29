@@ -18,10 +18,11 @@
   </head>
   <body>
     <header>
-      <h1>A prep list for a kitchen that just opened</h1>
+      <h1>Turn a week of sales into next week's prep list</h1>
       <p class="lead">
-        Upload what you sold each day, one week at least. A model that has watched 33 bakery stores
-        fills in what your own few days cannot tell it yet. Your sales stay in this browser.
+        For restaurants, cafés, bakeries, canteens and anywhere else that makes food ahead. Upload
+        what you sold, even if you only opened last week, and see how much of each item to make for
+        the next 7 days. Your sales stay in this browser.
       </p>
     </header>
 
@@ -33,8 +34,8 @@
           <div class="drop" id="drop">
             <h2>Your sales</h2>
             <p class="hint" id="hint">
-              An Excel or CSV file with one row per day. First column the date, then a column for
-              each item.
+              An Excel or CSV file with at least 7 days in it. Either one row per day with a column
+              for each item, or one row per sale with its date, item and quantity.
             </p>
             <div id="picked" aria-live="polite"></div>
             <label class="button main">
@@ -51,8 +52,8 @@
           </div>
           <p class="hint">
             No file at hand?
-            <button type="button" class="link" id="use-sample">Use sample.csv</button> or
-            <a href="sample.csv" download>download it</a> to see the layout.
+            <button type="button" class="link" id="use-sample">Try the sample</button> or
+            <a href="sample.csv" download>download it</a>.
           </p>
 
           <fieldset>
@@ -78,7 +79,7 @@
 
       <section class="look" aria-labelledby="look-title" data-needs-file hidden>
         <div class="look-head">
-          <h2 id="look-title">Where the numbers come from</h2>
+          <h2 id="look-title">Your sales and the week ahead</h2>
           <label>Item <select id="item"></select></label>
         </div>
         <figure>
@@ -88,30 +89,33 @@
       </section>
 
       <section class="finding" aria-labelledby="finding-title">
-        <h2 id="finding-title">Seven days can do the work of twenty</h2>
+        <h2 id="finding-title">How one week can be enough</h2>
         <p>
-          A new kitchen has no history to forecast from. To see how much other kitchens can stand in
-          for it, each of 33 bakery stores took a turn as the new one. Its past was hidden, then
-          handed back a little at a time. After 7 days, with the other 32 stores to learn from, it
-          forecast as well as it would have after 20 days alone.
+          A few days of sales cannot tell a normal Saturday from a lucky one. So the forecast also
+          uses what it learned from other stores about how sales move from day to day. The more
+          history you have, the less it needs that.
         </p>
-        <fieldset class="inline" data-needs-file hidden>
-          <legend>Count a missed sale as</legend>
-          <label><input type="radio" name="price" value="0.5" checked /> 1 wasted item</label>
-          <label><input type="radio" name="price" value="0.75" /> 3</label>
-          <label><input type="radio" name="price" value="0.9" /> 9</label>
-        </fieldset>
-        <figure data-needs-file hidden>
-          <div id="result-chart"></div>
-          <figcaption id="result-caption"></figcaption>
-        </figure>
         <p>
-          The stores in this test also knew their holidays, promotions and weather. The prep list
-          above is made from dates and sales alone, which is worth less. Its 7 days do the work of
-          <span id="site-worth">13</span>.
+          In a test where 33 stores took turns at being new, a week of sales with that help was worth
+          <span id="site-worth">13</span> days without it. When it also knew the holidays, promotions
+          and weather, a week was worth 20.
         </p>
-        <details data-needs-file hidden>
-          <summary>The same numbers as a table</summary>
+        <details id="tested" data-needs-file hidden>
+          <summary>How it was tested</summary>
+          <p>
+            Each store's past was hidden, then handed back a little at a time. The stores in this
+            chart also knew their holidays, promotions and weather, which your prep list does not.
+          </p>
+          <fieldset class="inline">
+            <legend>Count a missed sale as</legend>
+            <label><input type="radio" name="price" value="0.5" checked /> 1 wasted item</label>
+            <label><input type="radio" name="price" value="0.75" /> 3</label>
+            <label><input type="radio" name="price" value="0.9" /> 9</label>
+          </fieldset>
+          <figure>
+            <div id="result-chart"></div>
+            <figcaption id="result-caption"></figcaption>
+          </figure>
           <div class="scroll" tabindex="0" role="region" aria-label="Results table">
             <table id="result-table"></table>
           </div>
@@ -122,9 +126,9 @@
         <h2 id="limits-title">When not to trust it</h2>
         <ul>
           <li>
-            The other kitchens are all stores of one German bakery chain. On a restaurant the model
-            had never seen, they helped far less. With a week of history the
-            error was 35.2% of sales, against 35.9% from the restaurant's own week alone.
+            What it learned from other kitchens comes from the stores of one bakery chain. The less
+            your sales behave like a bakery's, the less that adds. On the one restaurant tried, a
+            week of sales gave an error of 35.2% of sales, against 35.9% from that week alone.
           </li>
           <li>
             It knows nothing about holidays, events, promotions or the weather. Adjust those days
@@ -143,10 +147,9 @@
 
     <footer>
       <p>
-        Bakery and restaurant sales from
-        <a href="https://github.com/d3group/ddop">ddop</a>, under its
-        <a href="DATA-LICENSE.txt">BSD licence</a>. The sample is five weeks at YAZ, a restaurant in
-        Stuttgart, ending with the latest week that was forecast as well as the median one.
+        Built on open sales data from bakery stores and a restaurant, published in
+        <a href="https://github.com/d3group/ddop">ddop</a> under a
+        <a href="DATA-LICENSE.txt">BSD licence</a>. The sample is four weeks from the restaurant.
       </p>
     </footer>
   </body>

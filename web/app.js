@@ -1,14 +1,15 @@
 // The page: open a file of sales, forecast it, draw it.
 
-import { clean, forecastNextWeek, weekday } from "./forecast.js";
+import { checkLastWeek, clean, forecastNextWeek, shutWeekdays, weekday } from "./forecast.js";
 import { readFile } from "./file.js";
 import { dayToText, toCsv } from "./table.js";
 
 const SAMPLE = "sample.csv";
+const LONG_NAMES = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"];
 const NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const $ = (id) => document.getElementById(id);
 const chosen = (name) => Number(document.querySelector(`input[name="${name}"]:checked`).value);
-const state = { ready: null, model: null, sample: null, sampleBytes: null, sales: null, plan: null, turn: 0 };
+const state = { ready: null, model: null, results: null, sales: null, plan: null, shut: null, check: null, turn: 0 };
 
 function make(tag, attributes = {}, ...children) {
   const svg = ["svg", "g", "line", "path", "circle", "rect", "text", "title"].includes(tag);
@@ -43,6 +44,8 @@ async function openFile(name, getBytes) {
     if (turn !== state.turn) return; // another file was picked in the meantime
     const sales = clean(file.rows, file.names, state.model.fewestDays);
     state.plan = forecastNextWeek(state.model, sales);
+    state.shut = shutWeekdays(sales);
+    state.check = checkLastWeek(state.model, sales);
     state.sales = sales;
   } catch (error) {
     if (turn !== state.turn) return;
@@ -53,11 +56,12 @@ async function openFile(name, getBytes) {
     return;
   }
   state.name = name;
-  state.isSample = file.text === new TextDecoder().decode(state.sampleBytes);
   showMessage("");
   markStale(false);
   const { days, items } = state.sales;
-  const count = items.length === 1 ? "1 item" : `${items.length} items`;
+  const count = file.leftOut
+    ? `the ${items.length} best sellers of ${items.length + file.leftOut} items`
+    : items.length === 1 ? "1 item" : `${items.length} items`;
   const from = shortDate(days[0]);
   const to = shortDate(days[days.length - 1]);
   const year = new Date(days[days.length - 1] * 86400000).getUTCFullYear();
@@ -93,12 +97,20 @@ function markStale(stale) {
   $("save").disabled = stale;
 }
 
+const isShut = (day) => state.shut.has(weekday(day));
+
+/** What to make of each item on each day. Null on a day the kitchen is shut. */
 function planned() {
   const column = state.model.quantiles.indexOf(chosen("risk"));
   return state.plan.items.map(({ name, amounts }) => ({
     name,
-    amounts: amounts && amounts.map((row) => row[column]),
+    amounts: amounts && amounts.map((row, i) => (isShut(state.plan.days[i]) ? null : row[column])),
   }));
+}
+
+function listed(weekdays) {
+  const names = weekdays.map((day) => LONG_NAMES[day]);
+  return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} or ${names.at(-1)}`;
 }
 
 function drawList() {
@@ -112,7 +124,7 @@ function drawList() {
   }
   const rows = planned().map(({ name, amounts }) => {
     const row = make("tr", {}, make("th", { scope: "row", title: name }, name));
-    if (amounts) row.append(...amounts.map((value) => make("td", {}, amount(value))));
+    if (amounts) row.append(...amounts.map((value) => make("td", {}, value === null ? "-" : amount(value))));
     else row.append(make("td", { colspan: 7, class: "wait" }, "needs 7 days of sales first"));
     return row;
   });
@@ -122,6 +134,7 @@ function drawList() {
   const enough = { 0.5: "1 day in 2", 0.75: "3 days in 4", 0.9: "9 days in 10" }[chosen("risk")];
   $("note").textContent =
     `From the ${length} days of sales in ${state.name}. Meant to be enough on ${enough}. ` +
+    (state.shut.size ? `Nothing was sold on ${listed([...state.shut].sort())}, so they are left out. ` : "") +
     "Add or take away for holidays and events.";
 }
 
@@ -131,7 +144,7 @@ function saveList() {
     ["item", ...days.map(dayToText)],
     ...planned().map(({ name, amounts }) => [
       name,
-      ...(amounts ? amounts.map(Math.round) : days.map(() => "")),
+      ...(amounts ?? days.map(() => null)).map((value) => (value === null ? "" : Math.round(value))),
     ]),
   ];
   const link = make("a", {
@@ -191,13 +204,13 @@ function drawItem() {
   const sold = items.find((item) => item.name === name).sold;
   const { amounts } = state.plan.items.find((item) => item.name === name);
   const plan = planned().find((item) => item.name === name).amounts;
-  // the week after the sample ends, which it leaves out
-  const after = amounts && state.isSample ? state.sample.sold.items[name] : null;
+  const check = state.check?.items.find((item) => item.name === name);
 
   const shown = Math.min(days.length, box.clientWidth < 600 ? 14 : 28);
   const past = sold.slice(-shown);
   const total = shown + 7;
-  const top = niceTop(Math.max(...past, ...(amounts ?? []).map((row) => row[3]), ...(after ?? [])));
+  const highest = [...(amounts ?? []), ...(check?.amounts ?? [])].map((row) => row[3]);
+  const top = niceTop(Math.max(...past, ...highest));
   const frame = chart(box, 300, `Daily sales of ${name} and the plan for the next 7 days`);
   const { svg, area } = frame;
   const step = (area.right - area.left) / total;
@@ -213,29 +226,32 @@ function drawItem() {
   const now = area.left + step * shown;
   svg.append(make("line", { class: "today", x1: now, x2: now, y1: area.top, y2: area.bottom }));
 
-  if (amounts) {
-    amounts.forEach((row, i) => {
-      const at = { x: x(shown + i) - step * 0.42, width: step * 0.84 };
-      const height = Math.max(y(row[0]) - y(row[3]), 1);
-      svg.append(make("rect", { class: "range", ...at, y: y(row[3]), height, rx: 2 }));
-      const line = { x1: at.x, x2: at.x + at.width, y1: y(plan[i]), y2: y(plan[i]) };
-      svg.append(make("line", { class: "plan", ...line }));
-    });
-  }
+  const drawRange = (row, i) => {
+    const at = { x: x(i) - step * 0.42, width: step * 0.84 };
+    const height = Math.max(y(row[0]) - y(row[3]), 1);
+    svg.append(make("rect", { class: "range", ...at, y: y(row[3]), height, rx: 2 }));
+    return at;
+  };
+  check?.amounts?.forEach((row, i) => state.check.open[i] && drawRange(row, shown - 7 + i));
+  amounts?.forEach((row, i) => {
+    if (plan[i] === null) return;
+    const at = drawRange(row, shown + i);
+    const line = { x1: at.x, x2: at.x + at.width, y1: y(plan[i]), y2: y(plan[i]) };
+    svg.append(make("line", { class: "plan", ...line }));
+  });
   svg.append(make("path", { class: "line sold", d: pathOf(past.map((v, i) => [x(i), y(v)])) }));
-  const dots = [...past.map((v, i) => [i, v]), ...(after ?? []).map((v, i) => [shown + i, v])];
-  for (const [i, v] of dots) {
-    svg.append(make("circle", { class: "dot sold", cx: x(i), cy: y(v), r: 4 }));
-  }
+  past.forEach((v, i) => svg.append(make("circle", { class: "dot sold", cx: x(i), cy: y(v), r: 4 })));
 
   const tip = make("p", { class: "tip" });
   const describe = (i) => {
     const day = `${NAMES[weekday(dayAt(i))]} ${shortDate(dayAt(i))}`;
-    if (i < shown) return `${day}: sold ${amount(past[i])}`;
+    const tested = state.check?.open[i - (shown - 7)] && check.amounts?.[i - (shown - 7)];
+    const guess = tested ? `, forecast ${amount(tested[0])} to ${amount(tested[3])}` : "";
+    if (i < shown) return `${day}: sold ${amount(past[i])}${guess}`;
     if (!amounts) return `${day}: no plan yet`;
+    if (plan[i - shown] === null) return `${day}: shut`;
     const row = amounts[i - shown];
-    const real = after ? `, really sold ${amount(after[i - shown])}` : "";
-    return `${day}: prep ${amount(plan[i - shown])}, likely ${amount(row[0])} to ${amount(row[3])}${real}`;
+    return `${day}: prep ${amount(plan[i - shown])}, likely ${amount(row[0])} to ${amount(row[3])}`;
   };
   for (let i = 0; i < total; i++) {
     const cell = { x: area.left + step * i, width: step, y: 0, height: area.bottom };
@@ -249,12 +265,18 @@ function drawItem() {
   const entries = [["sold", "Sold"]];
   if (amounts) entries.push(["plan", "Prep this many"], ["range", "Likely sales, 8 days in 10"]);
   box.replaceChildren(key(...entries), svg, tip);
-  const inside = after?.filter((v, i) => v >= amounts[i][0] && v <= amounts[i][3]).length;
-  $("item-caption").textContent = after
-    ? "The sample stops a week early, so the dots on the right are what the restaurant really sold. " +
-      `${inside} of these 7 landed in the likely range. Over ${state.sample.weeks} weeks of all ` +
-      `four items, ${Math.round(state.sample.inside * 100)}% did.`
-    : "";
+  $("item-caption").textContent = lastWeekInWords(name, check);
+}
+
+/** How the forecast would have done on the 7 days that have just been. */
+function lastWeekInWords(name, check) {
+  if (!state.check) return "With two weeks of sales, this also shows how it would have done on your last one.";
+  if (!check.amounts) return "";
+  const all = state.check.of > check.of ? `, and ${state.check.inside} of ${state.check.of} for all items together` : "";
+  return (
+    "The last 7 days were also forecast from the days before them, as a test. " +
+    `${check.inside} of ${check.of} landed in the likely range for ${name}${all}. About 8 in 10 should.`
+  );
 }
 
 const SERIES = [
@@ -264,6 +286,7 @@ const SERIES = [
 ];
 
 function drawResults() {
+  if (!state.sales || !$("tested").open) return; // it has no width to draw in until then
   const box = $("result-chart");
   const price = chosen("price");
   const rows = state.results.filter((row) => row.quantile === price);
@@ -313,8 +336,8 @@ function drawResults() {
     `${measure} as a share of sales, by days of history the store had. ` +
     `Seven days with the other stores is as good as ${Math.round(week.own_days_needed)} without ` +
     `(95% interval ${Math.round(week.own_days_low)} to ${Math.round(week.own_days_high)}). ` +
+    `Going by dates and sales alone, as your prep list does, they are as good as ${Math.round(week.site)}. ` +
     "By six months a store no longer needs them. Test year May 2018 to April 2019.";
-  $("site-worth").textContent = String(Math.round(week.site));
 
   const head = ["Days of history", ...SERIES.map(([, , name]) => name)];
   const line = (tag, cells) => make("tr", {}, ...cells.map((cell) => make(tag, {}, cell)));
@@ -336,14 +359,16 @@ async function load(name) {
 
 async function loadAll() {
   try {
-    const names = ["model.json", "sample.json", "results.json"];
-    [state.model, state.sample, state.results] = await Promise.all(names.map(load));
-    const sample = await fetch(SAMPLE);
-    if (!sample.ok) throw new Error(`${SAMPLE} did not load`);
-    state.sampleBytes = new Uint8Array(await sample.arrayBuffer());
+    [state.model, state.results] = await Promise.all(["model.json", "results.json"].map(load));
   } catch {
     throw new Error("The forecaster did not load. Check your connection and reload the page.");
   }
+}
+
+async function sampleBytes() {
+  const response = await fetch(SAMPLE).catch(() => null);
+  if (!response?.ok) throw new Error("The sample did not load. Check your connection and try again.");
+  return new Uint8Array(await response.arrayBuffer());
 }
 
 async function bytesOf(file) {
@@ -382,7 +407,7 @@ function acceptDrops() {
 async function start() {
   state.ready = loadAll(); // a file can be picked while this is on its way
   $("entry").addEventListener("submit", (event) => event.preventDefault());
-  $("use-sample").addEventListener("click", () => openFile(SAMPLE, () => state.sampleBytes));
+  $("use-sample").addEventListener("click", () => openFile(SAMPLE, sampleBytes));
   const openInput = () => {
     const files = [...$("file").files];
     $("file").value = ""; // so that the same file can be picked again after a fix
@@ -406,6 +431,7 @@ async function start() {
     showMessage(error.message);
     return;
   }
+  $("tested").addEventListener("toggle", drawResults);
   for (const input of document.querySelectorAll('input[name="price"]')) {
     input.addEventListener("change", drawResults);
   }

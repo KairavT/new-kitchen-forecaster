@@ -4,7 +4,7 @@ How many days of sales does a new kitchen need before its forecasts are good, an
 
 Tested on 35 real bakery stores. With 7 days of its own sales and a model trained on the other stores, a new store forecasts the coming week as well as it would after 20 days on its own (95 percent interval 16 to 25). The advantage shrinks as the store builds its own history: 9 percent at 7 days, 2 percent at 3 months, nothing by 6 months.
 
-**[new-kitchen-forecaster.vercel.app](https://new-kitchen-forecaster.vercel.app)** does it for any kitchen: upload the sales as an Excel or CSV file, get a prep list for the next 7 days. It runs in the browser, so the sales never leave it. That version sees only dates and sales, and its 7 days are worth 13 rather than 20.
+**[new-kitchen-forecaster.vercel.app](https://new-kitchen-forecaster.vercel.app)** does it for any kitchen: upload the sales as an Excel or CSV file, with one row per day or one row per sale, and get a prep list for the next 7 days. It runs in the browser, so the sales never leave it. That version sees only dates and sales, and its 7 days are worth 13 rather than 20.
 
 ![Forecast error against days of history for three methods](figures/history_length.png)
 
@@ -109,6 +109,10 @@ A kitchen that uploads its sales has no promotion calendar and no weather feed, 
 Half of its training kitchens are copies whose sales jump up or down for good now and then. Without them it took a real jump for a blip: four weeks after sales doubled it planned for 1.4 times the old level, and with them 1.85 times. This was chosen on the tuning period, where it cost nothing at 7 days of history and under 1 percent at a year.
 
 `scripts/build_site.py` writes the fitted model to `web/model.json`, and `web/forecast.js` is the same forecaster in JavaScript, with no libraries. `web/xlsx.js` reads Excel workbooks without one too, since an .xlsx file is a zip of XML and browsers can unpack those. `web/sample.csv` is the four weeks before the latest week of the restaurant that was forecast as well as its median week.
+
+A file may have one row per day with a column for each item, or one row per sale, which is added up by day and item. The date, item and quantity columns are found by their names and by what is in them, and anything unclear is refused with a reason instead of guessed at. Weekdays on which nothing was sold for 4 weeks are taken as shut and left out of the list.
+
+With two weeks of sales or more, the page also tests itself on the visitor's own numbers. It forecasts the last 7 days from the days before them and shows how many landed in the likely range.
 
 ### Hosting It
 
