@@ -72,11 +72,11 @@
             <table id="list"></table>
           </div>
           <p class="note" id="note">Add your sales and the next 7 days show up here.</p>
-          <button type="button" id="save" hidden>Save as CSV</button>
+          <button type="button" id="save" data-needs-file hidden>Save as CSV</button>
         </div>
       </section>
 
-      <section class="look" id="look" aria-labelledby="look-title" hidden>
+      <section class="look" aria-labelledby="look-title" data-needs-file hidden>
         <div class="look-head">
           <h2 id="look-title">Where the numbers come from</h2>
           <label>Item <select id="item"></select></label>
@@ -92,15 +92,16 @@
         <p>
           A new kitchen has no history to forecast from. To see how much other kitchens can stand in
           for it, each of 33 bakery stores took a turn as the new one. Its past was hidden, then
-          handed back a little at a time.
+          handed back a little at a time. After 7 days, with the other 32 stores to learn from, it
+          forecast as well as it would have after 20 days alone.
         </p>
-        <fieldset class="inline">
+        <fieldset class="inline" data-needs-file hidden>
           <legend>Count a missed sale as</legend>
           <label><input type="radio" name="price" value="0.5" checked /> 1 wasted item</label>
           <label><input type="radio" name="price" value="0.75" /> 3</label>
           <label><input type="radio" name="price" value="0.9" /> 9</label>
         </fieldset>
-        <figure>
+        <figure data-needs-file hidden>
           <div id="result-chart"></div>
           <figcaption id="result-caption"></figcaption>
         </figure>
@@ -109,7 +110,7 @@
           above is made from dates and sales alone, which is worth less. Its 7 days do the work of
           <span id="site-worth">13</span>.
         </p>
-        <details>
+        <details data-needs-file hidden>
           <summary>The same numbers as a table</summary>
           <div class="scroll" tabindex="0" role="region" aria-label="Results table">
             <table id="result-table"></table>

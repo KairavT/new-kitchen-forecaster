@@ -67,10 +67,10 @@ async function openFile(name, getBytes) {
   const before = $("item").value;
   $("item").replaceChildren(...names.map((item) => make("option", { value: item }, item)));
   if (names.includes(before)) $("item").value = before;
-  $("look").hidden = false;
-  $("save").hidden = false;
+  for (const part of document.querySelectorAll("[data-needs-file]")) part.hidden = false;
   drawList();
   drawItem();
+  drawResults();
 }
 
 /** The file's name, inside the box it was dropped on. */
@@ -413,10 +413,10 @@ async function start() {
   window.addEventListener("resize", () => {
     if (window.innerWidth === width) return;
     width = window.innerWidth;
-    if (state.sales) drawItem();
+    if (!state.sales) return;
+    drawItem();
     drawResults();
   });
-  drawResults();
 }
 
 start();
