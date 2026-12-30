@@ -2,7 +2,7 @@
 
 import { checkLastWeek, clean, forecastNextWeek, shutWeekdays, weekday } from "./forecast.js";
 import { readFile } from "./file.js";
-import { dayToText, toCsv } from "./table.js";
+import { dayToText, fromTo, shortDate, toCsv } from "./table.js";
 
 const SAMPLE = "sample.csv";
 const LONG_NAMES = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"];
@@ -21,12 +21,6 @@ function make(tag, attributes = {}, ...children) {
   return node;
 }
 
-const shortDate = (day) =>
-  new Date(day * 86400000).toLocaleDateString("en", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
 const amount = (value) => Math.round(value).toLocaleString("en");
 const percent = (value) => `${(value * 100).toFixed(1)}%`;
 
@@ -62,11 +56,8 @@ async function openFile(name, getBytes) {
   const count = file.leftOut
     ? `the ${items.length} best sellers of ${items.length + file.leftOut} items`
     : items.length === 1 ? "1 item" : `${items.length} items`;
-  const from = shortDate(days[0]);
-  const to = shortDate(days[days.length - 1]);
-  const year = new Date(days[days.length - 1] * 86400000).getUTCFullYear();
   const sheet = file.sheet ? `Sheet "${file.sheet}", ` : "";
-  showFile(name, `${sheet}${days.length} days, ${from} to ${to}, ${year}, ${count}`);
+  showFile(name, `${sheet}${days.length} days, ${fromTo(days[0], days.at(-1))}, ${count}`);
   const names = items.map((item) => item.name);
   const before = $("item").value;
   $("item").replaceChildren(...names.map((item) => make("option", { value: item }, item)));

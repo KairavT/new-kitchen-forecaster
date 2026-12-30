@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { checkLastWeek, clean, forecastNextWeek, shutWeekdays } from "../../web/forecast.js";
-import { dayToText, readText, toCsv } from "../../web/table.js";
+import { dayToText, fromTo, readText, toCsv } from "../../web/table.js";
 
 const model = JSON.parse(readFileSync(new URL("../../web/model.json", import.meta.url)));
 const lines = (n, line, start = "2026-03-02") =>
@@ -203,4 +203,12 @@ test("a weekday is shut if nothing sold on it for 4 weeks, or for as long as the
 
 test("a saved list survives names with commas, quotes and line breaks", () => {
   assert.equal(toCsv([["a,b", 'say "hi"', 3]]), '"a,b","say ""hi""",3');
+});
+
+test("the dates a file covers name both years when they differ", () => {
+  const day = (text) => Date.parse(text) / 86400000;
+  assert.equal(fromTo(day("2026-03-02"), day("2026-03-29")), "Mar 2 to Mar 29, 2026");
+  assert.equal(fromTo(day("2025-12-30"), day("2026-12-27")), "Dec 30, 2025 to Dec 27, 2026");
+  assert.equal(fromTo(day("2026-01-01"), day("2026-12-31")), "Jan 1 to Dec 31, 2026");
+  assert.equal(fromTo(day("2025-12-31"), day("2026-01-06")), "Dec 31, 2025 to Jan 6, 2026");
 });

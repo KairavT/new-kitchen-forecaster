@@ -236,5 +236,14 @@ export function readCells(cells, comma = false) {
 
 export const dayToText = (day) => new Date(day * DAY).toISOString().slice(0, 10);
 
+export const shortDate = (day) =>
+  new Date(day * DAY).toLocaleDateString("en", { day: "numeric", month: "short", timeZone: "UTC" });
+
+/** "Mar 2 to Mar 29, 2026", with both years when they differ. */
+export function fromTo(first, last) {
+  const [start, end] = [first, last].map((day) => new Date(day * DAY).getUTCFullYear());
+  return `${shortDate(first)}${start === end ? "" : `, ${start}`} to ${shortDate(last)}, ${end}`;
+}
+
 const quote = (cell) => (/[",\n]/.test(cell) ? `"${cell.replaceAll('"', '""')}"` : cell);
 export const toCsv = (rows) => rows.map((row) => row.map((c) => quote(String(c))).join(",")).join("\n");
