@@ -151,6 +151,7 @@ footer,
 .file span {
   display: block;
   font-size: 0.92rem;
+  text-wrap: balance;
 }
 
 .message {
@@ -289,6 +290,10 @@ input[type="radio"] {
   overflow-x: auto;
 }
 
+.check .scroll {
+  container-type: inline-size;
+}
+
 table {
   border-collapse: collapse;
   width: 100%;
@@ -324,10 +329,18 @@ th:first-child {
   position: sticky;
   left: 0;
   background: var(--pad);
+  min-width: 4.5rem;
   font-size: 1rem;
-  max-width: 9.5rem;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#list tbody th span {
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 #list .date {
@@ -338,6 +351,25 @@ th:first-child {
 #list .wait {
   font: inherit;
   text-align: left;
+}
+
+/* the week is written above the table, so the day alone is enough to fit all seven */
+@container (max-width: 480px) {
+  #list .month {
+    display: none;
+  }
+}
+
+/* the smallest phones, where a long word would not fit beside seven days */
+@container (max-width: 320px) {
+  #list th {
+    font-size: 0.8rem;
+  }
+
+  #list tbody th {
+    font-size: 0.9rem;
+    hyphens: auto;
+  }
 }
 
 /* charts */
@@ -549,21 +581,12 @@ footer {
     padding: 10px 3px;
   }
 
-  /* the week is written above the table, so the day alone is enough to fit all seven */
-  #list .month {
-    display: none;
-  }
-
   fieldset label {
     padding: 10px 0;
   }
 
   #list td {
     font-size: 1rem;
-  }
-
-  #list tbody th {
-    max-width: 5.4rem;
   }
 }
 

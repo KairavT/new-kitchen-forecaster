@@ -114,7 +114,7 @@ function drawList() {
     head.append(make("th", { scope: "col" }, NAMES[weekday(day)], date));
   }
   const rows = planned().map(({ name, amounts }) => {
-    const row = make("tr", {}, make("th", { scope: "row", title: name }, name));
+    const row = make("tr", {}, make("th", { scope: "row", title: name }, make("span", {}, name)));
     if (amounts) row.append(...amounts.map((value) => make("td", {}, value === null ? "-" : amount(value))));
     else row.append(make("td", { colspan: 7, class: "wait" }, "needs 7 days of sales first"));
     return row;
